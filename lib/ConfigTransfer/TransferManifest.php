@@ -36,6 +36,11 @@ final class TransferManifest extends AbstractTransferManifest
 			'access_allowed_user_ids' => ['class' => 'plain', 'security' => true, 'refs' => ['kind' => 'uid_list_json'], 'section' => 'access'],
 			'access_allowed_group_ids' => ['class' => 'plain', 'security' => true, 'refs' => ['kind' => 'gid_list_json'], 'section' => 'access'],
 			'app_admin_user_ids' => ['class' => 'plain', 'security' => true, 'refs' => ['kind' => 'uid_list_json'], 'section' => 'access'],
+			// NH-06 agent self-mint posture — an app-admin policy flag
+			// (AgentTokenController::updatePolicy); it decides whether
+			// non-admin users may mint their own agent tokens, so it
+			// travels with the security section like the door flags.
+			'agent_self_mint' => ['class' => 'plain', 'security' => true, 'section' => 'access'],
 			// ── office vs technician role grants ──
 			'office_user_ids' => ['class' => 'plain', 'security' => true, 'refs' => ['kind' => 'uid_list_json'], 'section' => 'roles'],
 			'office_group_ids' => ['class' => 'plain', 'security' => true, 'refs' => ['kind' => 'gid_list_json'], 'section' => 'roles'],
@@ -62,6 +67,10 @@ final class TransferManifest extends AbstractTransferManifest
 			'issue_location_id' => 'env',
 
 			// ── internal bookkeeping — never transferred ──
+			// Agent-webhook dev escape (WebhookUrlGuard::DEV_FLAG) is a
+			// per-instance dogfood flag — exporting it would silently
+			// weaken https+public-DNS enforcement on the target.
+			'agent_webhook_dev_http' => 'internal',
 			'upgrade_backup_last_snapshot_id' => 'internal',
 			'upgrade_backup_max_snapshots' => 'internal',
 			'uninstall_repair_pass' => 'internal',
