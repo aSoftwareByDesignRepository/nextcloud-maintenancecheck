@@ -245,7 +245,7 @@ OC.L10N.register(
 	"Change period" : "Periode wijzigen",
 	"Change status" : "Status wijzigen",
 	"Check master data" : "Stamgegevens controleren",
-	"Check Partner" : "Check-partner",
+	"Check Partner" : "Check Partner",
 	"Checklist" : "Controlelijst",
 	"Checklist and capacity rules" : "Regels voor checklists en capaciteit",
 	"Checklist blocks completion: {items}" : "De checklist blokkeert afronding: {items}",

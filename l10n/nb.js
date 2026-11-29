@@ -245,7 +245,7 @@ OC.L10N.register(
 	"Change period" : "Endre periode",
 	"Change status" : "Endre status",
 	"Check master data" : "Sjekk stamdata",
-	"Check Partner" : "Check-partner",
+	"Check Partner" : "Check Partner",
 	"Checklist" : "Sjekkliste",
 	"Checklist and capacity rules" : "Regler for sjekklister og kapasitet",
 	"Checklist blocks completion: {items}" : "Sjekklisten blokkerer fullføring: {items}",

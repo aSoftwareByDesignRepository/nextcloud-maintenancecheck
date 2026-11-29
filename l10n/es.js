@@ -245,7 +245,7 @@ OC.L10N.register(
 	"Change period" : "Cambiar período",
 	"Change status" : "Cambiar estado",
 	"Check master data" : "Verificar datos maestros",
-	"Check Partner" : "Socio Check",
+	"Check Partner" : "Check Partner",
 	"Checklist" : "Lista de verificación",
 	"Checklist and capacity rules" : "Reglas de listas de verificación y capacidad",
 	"Checklist blocks completion: {items}" : "La lista de verificación bloquea la finalización: {items}",

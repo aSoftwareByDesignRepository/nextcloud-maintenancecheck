@@ -245,7 +245,7 @@ OC.L10N.register(
 	"Change period" : "Skift periode",
 	"Change status" : "Skift status",
 	"Check master data" : "Tjek stamdata",
-	"Check Partner" : "Check-partner",
+	"Check Partner" : "Check Partner",
 	"Checklist" : "Tjekliste",
 	"Checklist and capacity rules" : "Regler for tjeklister og kapacitet",
 	"Checklist blocks completion: {items}" : "Tjeklisten blokerer afslutning: {items}",

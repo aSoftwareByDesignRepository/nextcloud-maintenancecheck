@@ -245,7 +245,7 @@ OC.L10N.register(
 	"Change period" : "Cambia periodo",
 	"Change status" : "Cambia stato",
 	"Check master data" : "Controllare i dati anagrafici",
-	"Check Partner" : "Partner Check",
+	"Check Partner" : "Check Partner",
 	"Checklist" : "Lista di controllo",
 	"Checklist and capacity rules" : "Regole per checklist e capacità",
 	"Checklist blocks completion: {items}" : "La checklist blocca il completamento: {items}",
