@@ -273,6 +273,136 @@
                 }
             }
         },
+        "/agent/v1/webhooks": {
+            "get": {
+                "operationId": "agent_webhook#index",
+                "summary": "agent_webhook#index",
+                "x-mn-gate": "agent",
+                "security": [
+                    {
+                        "nextcloud_session": []
+                    },
+                    {
+                        "basic_auth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "HTML page",
+                        "content": {
+                            "text/html": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No Nextcloud session (login redirect or 401)"
+                    },
+                    "403": {
+                        "description": "Authenticated but not allowed for this gate"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "agent_webhook#create",
+                "summary": "agent_webhook#create",
+                "x-mn-gate": "agent",
+                "security": [
+                    {
+                        "nextcloud_session": []
+                    },
+                    {
+                        "basic_auth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "HTML page",
+                        "content": {
+                            "text/html": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No Nextcloud session (login redirect or 401)"
+                    },
+                    "403": {
+                        "description": "Authenticated but not allowed for this gate"
+                    }
+                }
+            }
+        },
+        "/agent/v1/webhooks/{id}": {
+            "delete": {
+                "operationId": "agent_webhook#delete",
+                "summary": "agent_webhook#delete",
+                "x-mn-gate": "agent",
+                "security": [
+                    {
+                        "nextcloud_session": []
+                    },
+                    {
+                        "basic_auth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "HTML page",
+                        "content": {
+                            "text/html": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No Nextcloud session (login redirect or 401)"
+                    },
+                    "403": {
+                        "description": "Authenticated but not allowed for this gate"
+                    }
+                }
+            }
+        },
+        "/agent/v1/webhooks/{id}/test": {
+            "post": {
+                "operationId": "agent_webhook#test",
+                "summary": "agent_webhook#test",
+                "x-mn-gate": "agent",
+                "security": [
+                    {
+                        "nextcloud_session": []
+                    },
+                    {
+                        "basic_auth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "HTML page",
+                        "content": {
+                            "text/html": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "No Nextcloud session (login redirect or 401)"
+                    },
+                    "403": {
+                        "description": "Authenticated but not allowed for this gate"
+                    }
+                }
+            }
+        },
         "/api/admin/transfer/apply": {
             "post": {
                 "operationId": "transfer_api#apply",

@@ -154,7 +154,7 @@ test.describe('en-source vocabulary fix proof', () => {
 		await page.goto(`${APP}/equipment`, { waitUntil: 'domcontentloaded' })
 		await expect(page.locator('#mn-equipment-list, .mn-empty').first()).toBeVisible({ timeout: 30_000 })
 		await page.locator('button[data-mn-action="new-equipment"]').first().click()
-		const dialog = page.locator('.mn-dialog')
+		const dialog = page.locator('.mn-dialog-overlay .mn-dialog')
 		await expect(dialog).toBeVisible({ timeout: 15_000 })
 
 		await expect(

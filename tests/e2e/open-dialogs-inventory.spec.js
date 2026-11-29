@@ -6,6 +6,7 @@
 import { test, expect } from '@playwright/test'
 import { login, primaryCreds } from './helpers/auth.js'
 import { acquireStateLock, releaseStateLock } from './helpers/theming.js'
+import { dbCleanupDlgInv } from './helpers/db.js'
 
 async function api(page, method, path, body) {
 	return page.evaluate(
@@ -666,10 +667,22 @@ test.describe('MaintenanceCheck openDialog inventory', () => {
 
 			console.log('EVIDENCE openDialog-inventory COMPLETE marker=' + marker)
 		} finally {
-			await api(page, 'DELETE', `/index.php/apps/maintenancecheck/api/tours/${tourId}`).catch(() => {})
-			await api(page, 'DELETE', `/index.php/apps/maintenancecheck/api/kit-templates/${kitTemplateId}`).catch(() => {})
-			await api(page, 'DELETE', `/index.php/apps/maintenancecheck/api/procedures/${procedureId}`).catch(() => {})
-			await api(page, 'DELETE', `/index.php/apps/maintenancecheck/api/customers/${customerId}?force=1`).catch(() => {})
+			// API-first cleanup with refusals surfaced — a swallowed refusal leaks
+			// a live fixture row into sibling runs. The marker-scoped SQL
+			// backstop is unconditional so a refused DELETE cannot leak rows.
+			const cleanupTargets = [
+				['tours', `/index.php/apps/maintenancecheck/api/tours/${tourId}`],
+				['kit-templates', `/index.php/apps/maintenancecheck/api/kit-templates/${kitTemplateId}`],
+				['procedures', `/index.php/apps/maintenancecheck/api/procedures/${procedureId}`],
+				['customers', `/index.php/apps/maintenancecheck/api/customers/${customerId}?force=1`],
+			]
+			for (const [label, path] of cleanupTargets) {
+				const res = await api(page, 'DELETE', path).catch((e) => ({ status: 0, data: String(e) }))
+				if (!res || ![200, 204, 404].includes(res.status)) {
+					console.warn(`[e2e] cleanup DELETE ${label} refused (status=${res && res.status}) — SQL backstop covers`)
+				}
+			}
+			dbCleanupDlgInv(marker, tourId)
 		}
 	})
 })

@@ -187,7 +187,7 @@ test('prefers-reduced-motion collapses app transitions', async ({ page }) => {
 	await page.goto('/apps/maintenancecheck/')
 	await expect(page.locator('#mn-main-content')).toBeVisible({ timeout: 30_000 })
 
-	const btn = page.locator('.mn-btn').first()
+	const btn = page.locator('#mn-main-content .mn-btn').first()
 	test.skip(!await btn.isVisible().catch(() => false), 'No button rendered')
 	const duration = await btn.evaluate((el) => getComputedStyle(el).transitionDuration)
 	const maxSeconds = Math.max(...duration.split(',').map((d) => parseFloat(d) || 0))

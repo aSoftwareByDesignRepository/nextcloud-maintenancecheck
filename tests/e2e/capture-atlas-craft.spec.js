@@ -204,7 +204,7 @@ test.describe('Atlas ds_chrome craft sweep (web)', () => {
 		await page.goto('/apps/maintenancecheck/customers')
 		await expect(page.locator('#mn-customer-list, .mn-empty').first()).toBeVisible()
 		await page.locator('button[data-mn-action="new-customer"]').click()
-		const dialog = page.locator('.mn-dialog')
+		const dialog = page.locator('.mn-dialog-overlay .mn-dialog')
 		await expect(dialog).toBeVisible()
 		await shot(page, 'mn-web-dialog-new-customer-light-1440.png')
 
@@ -229,7 +229,7 @@ test.describe('Atlas ds_chrome craft sweep (web)', () => {
 		const delButton = page.locator('button[data-mn-action="delete-customer"]')
 		await expect(delButton).toBeVisible({ timeout: 30_000 })
 		await delButton.click()
-		const delDialog = page.locator('.mn-dialog')
+		const delDialog = page.locator('.mn-dialog-overlay .mn-dialog')
 		await expect(delDialog).toBeVisible()
 		// Checkbox-gated confirm: destructive action stays disabled until ticked.
 		const confirm = delDialog.locator('#mn-confirm-delete')
@@ -279,10 +279,10 @@ test.describe('Atlas ds_chrome craft sweep (web)', () => {
 			? eventCell
 			: page.locator('.mn-cal-cell--today')
 		await cell.press('Enter')
-		await expect(page.locator('.mn-dialog')).toBeVisible()
+		await expect(page.locator('.mn-dialog-overlay .mn-dialog')).toBeVisible()
 		await shot(page, 'mn-web-dialog-calendar-day-light-1440.png')
 		await page.keyboard.press('Escape')
-		await expect(page.locator('.mn-dialog')).toBeHidden()
+		await expect(page.locator('.mn-dialog-overlay .mn-dialog')).toBeHidden()
 
 		// ── Load error (light) — a failed /api/calendar fetch must render
 		// the honest empty state (title + retry hint), never a dead grid. ──

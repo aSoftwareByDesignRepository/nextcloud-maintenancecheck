@@ -2101,8 +2101,7 @@
 						href: item.href,
 						target: '_blank',
 						rel: 'noopener noreferrer',
-						text: item.label,
-					}));
+					}, [item.label, el('span', { class: 'mn-sr-only', text: ' ' + tr('(opens in a new tab)') })]));
 					return;
 				}
 				actions.push(el('button', {
@@ -2142,10 +2141,9 @@
 					href: item.href,
 					target: '_blank',
 					rel: 'noopener noreferrer',
-					text: item.label,
 					'data-mn-action': item.action || null,
 					onClick: function () { setOpen(false); },
-				}));
+				}, [item.label, el('span', { class: 'mn-sr-only', text: ' ' + tr('(opens in a new tab)') })]));
 				return;
 			}
 			menu.appendChild(el('button', {
@@ -2801,8 +2799,7 @@
 						href: 'https://nextcloud.software-by-design.de/',
 						target: '_blank',
 						rel: 'noopener noreferrer',
-						text: tr('Learn more on our website'),
-					}),
+					}, [tr('Learn more on our website'), el('span', { class: 'mn-sr-only', text: ' ' + tr('(opens in a new tab)') })]),
 				]),
 			]);
 			detail.appendChild(dual);
@@ -3980,8 +3977,7 @@
 										href: href,
 										target: '_blank',
 										rel: 'noopener noreferrer',
-										text: label,
-									});
+									}, [label, el('span', { class: 'mn-sr-only', text: ' ' + tr('(opens in a new tab)') })]);
 								}
 								return tableCellText(label);
 							},
@@ -4005,8 +4001,7 @@
 									href: href,
 									target: '_blank',
 									rel: 'noopener noreferrer',
-									text: tr('Open'),
-								});
+								}, [tr('Open'), el('span', { class: 'mn-sr-only', text: ' ' + tr('(opens in a new tab)') })]);
 							},
 						},
 					], rows, { caption: tr('Documents') }));

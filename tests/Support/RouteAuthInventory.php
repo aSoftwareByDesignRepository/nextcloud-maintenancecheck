@@ -224,6 +224,10 @@ final class RouteAuthInventory
 			'agent_token#updatePolicy' => 'agent',
 			'agent_token#revoke' => 'agent',
 			'agent_token#rotate' => 'agent',
+			'agent_webhook#index' => 'agent',
+			'agent_webhook#create' => 'agent',
+			'agent_webhook#delete' => 'agent',
+			'agent_webhook#test' => 'agent',
 			'ops#kpi' => 'office',
 			'ops#kpiCsv' => 'office',
 			'ops#exceptions' => 'office',
@@ -283,6 +287,7 @@ final class RouteAuthInventory
 			'transfer_api' => TransferApiController::class,
 			'agent_manifest' => \OCA\MaintenanceCheck\Controller\AgentManifestController::class,
 			'agent_token' => \OCA\MaintenanceCheck\Controller\AgentTokenController::class,
+			'agent_webhook' => \OCA\MaintenanceCheck\Controller\AgentWebhookController::class,
 			default => throw new \InvalidArgumentException('Unknown controller prefix: ' . $prefix),
 		};
 	}

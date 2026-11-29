@@ -7,5 +7,6 @@
 	"mn-scope-strip__badge": "BEM element marker in the scope strip; .mn-badge recipe paints it",
 	"mn-search__input": "search input marker in filter panels; .mn-input + .mn-filter-field__control carry the styling",
 	"mn-user-picker__input": "combobox input hook consumed by e2e (calendar.spec.js, open-dialogs-inventory.spec.js); .mn-input paints the chrome",
-	"mn-wo-checklist__body": "structural body container; .mn-checklist / .mn-wo-evidence children self-space"
+	"mn-wo-checklist__body": "structural body container; .mn-checklist / .mn-wo-evidence children self-space",
+	"mn-table--cards": "check-table-cards strategy marker on .mn-agent-table; card collapse is mobile-first in css/agent-access.css (data-cell labels, block layout below 768px)"
 }

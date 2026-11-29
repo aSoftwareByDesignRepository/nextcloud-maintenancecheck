@@ -2,6 +2,7 @@
 import { test, expect } from '@playwright/test'
 import { login, primaryCreds } from './helpers/auth.js'
 import { acquireThemeLock, releaseThemeLock, resetUserTheme, setUserTheme } from './helpers/theming.js'
+import { dbExec } from './helpers/db.js'
 
 /**
  * Rendered regression proofs for the r3 visual-critic defects:
@@ -189,9 +190,16 @@ test.describe('visual fix regressions (r3)', () => {
 				await expect(page.locator('.mn-dialog').first()).toBeHidden({ timeout: 10_000 })
 			}
 		} finally {
-			await api(page, 'POST', `/index.php/apps/maintenancecheck/api/work-orders/${woId}/transition`, {
+			// API-first cancel; a refused transition (e.g. state guard) is
+			// surfaced, and the SQL backstop cancels the row unconditionally so
+			// a leaked 'open' fixture never poisons sibling specs.
+			const cancelRes = await api(page, 'POST', `/index.php/apps/maintenancecheck/api/work-orders/${woId}/transition`, {
 				to: 'cancelled',
-			}).catch(() => {})
+			}).catch((e) => ({ status: 0, data: String(e) }))
+			if (!cancelRes || ![200, 201, 204].includes(cancelRes.status)) {
+				console.warn(`[e2e] WO ${woId} cancel refused (status=${cancelRes && cancelRes.status}) — SQL backstop covers`)
+			}
+			dbExec(`UPDATE oc_mn_work_orders SET status='cancelled' WHERE id=${Number(woId) || 0}`)
 		}
 		await resetUserTheme(page)
 	})

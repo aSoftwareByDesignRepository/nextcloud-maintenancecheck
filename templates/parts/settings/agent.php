@@ -49,7 +49,7 @@ $mn_tokens = is_array($mn_state['tokens']) ? $mn_state['tokens'] : [];
 	</div>
 	<?php else: ?>
 	<div class="mn-table-wrap mn-agent-tablewrap" tabindex="0" role="region" aria-labelledby="mn-agent-h">
-		<table class="mn-agent-table" id="mn-agent-table">
+		<table class="mn-agent-table mn-table--cards" id="mn-agent-table">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Label')); ?></th>
@@ -106,7 +106,7 @@ $mn_tokens = is_array($mn_state['tokens']) ? $mn_state['tokens'] : [];
 		<h3 class="mn-agent-sub-h" id="mn-agent-webhooks-h"><?php p($l->t('Webhook endpoints')); ?></h3>
 		<p class="mn-form-row__hint"><?php p($l->t('Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.')); ?></p>
 		<div class="mn-table-wrap mn-agent-tablewrap" tabindex="0" role="region" aria-labelledby="mn-agent-webhooks-h">
-			<table class="mn-agent-table" id="mn-agent-webhook-table">
+			<table class="mn-agent-table mn-table--cards" id="mn-agent-webhook-table">
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Endpoint')); ?></th>

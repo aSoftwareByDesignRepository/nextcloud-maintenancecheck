@@ -876,7 +876,8 @@ class Application extends App implements IBootstrap
 				$c->get(\OCA\MaintenanceCheck\Agent\AgentAuditMapper::class),
 				$c->get(LoggerInterface::class),
 				'maintenancecheck',
-				$c->query(\OCA\MaintenanceCheck\Agent\AgentWebhookDispatcher::class)
+				$c->query(\OCA\MaintenanceCheck\Agent\AgentWebhookDispatcher::class),
+				$c->get(\OCA\MaintenanceCheck\Agent\AgentAccessGate::class)
 			);
 		});
 		$context->registerMiddleware(\OCA\MaintenanceCheck\Middleware\AgentAuthMiddleware::class);

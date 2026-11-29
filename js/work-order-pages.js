@@ -1786,8 +1786,7 @@
 								href: apiUrl('workOrders') + '/' + wo.id + '/photos/' + photo.id,
 								target: '_blank',
 								rel: 'noopener noreferrer',
-								text: photo.originalName || photo.name || (tr('Photo') + ' ' + photo.id),
-							}));
+							}, [photo.originalName || photo.name || (tr('Photo') + ' ' + photo.id), el('span', { class: 'mn-sr-only', text: ' ' + tr('(opens in a new tab)') })]));
 						});
 						var fileInput = el('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'mn-input mn-sr-only', id: 'mn-wo-photo-input' });
 						fileInput.setAttribute('aria-label', tr('Add photo'));
