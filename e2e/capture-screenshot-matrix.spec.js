@@ -39,6 +39,7 @@ import {
 	setUserTheme,
 } from '../tests/e2e/helpers/theming.js'
 import { seedLicenseViaCli } from '../tests/e2e/helpers/seedLicense.js'
+import { dbCleanupEquipmentGraph } from '../tests/e2e/helpers/db.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const MANIFEST = JSON.parse(readFileSync(join(__dirname, 'screenshot-matrix.json'), 'utf8'))
@@ -156,7 +157,14 @@ async function cleanupFixtures(page) {
 		return
 	}
 	await page.goto(APP, { waitUntil: 'domcontentloaded' }).catch(() => {})
-	await api(page, 'DELETE', `${API}/customers/${fixtures.customerId}?force=1`).catch(() => {})
+	const res = await api(page, 'DELETE', `${API}/customers/${fixtures.customerId}?force=1`)
+		.catch(() => ({ status: 0, data: null }))
+	if (![200, 204].includes(res.status)) {
+		console.warn(`[cleanup] DELETE customers/${fixtures.customerId}?force=1 refused (${res.status}) — marker-scoped SQL backstop`)
+	}
+	// Unconditional backstop: a refused force-delete cannot leak the
+	// customer→equipment→plan→visit→work-order fixture into sibling runs.
+	dbCleanupEquipmentGraph(MARKER)
 }
 
 /**
@@ -334,7 +342,11 @@ async function driveLicenseSeats(page) {
 			const calloutName = `${MANIFEST.prefix}-settings-license-seats-batch-callout-${vpNameFor(page)}.png`
 			await picker.screenshot({ path: join(OUT, calloutName) })
 			capturedFiles.push(calloutName)
-			await api(page, 'POST', `${API}/license/seats/remove`, { userId: SEAT_UID_EXTRA }).catch(() => {})
+			const rm = await api(page, 'POST', `${API}/license/seats/remove`, { userId: SEAT_UID_EXTRA })
+				.catch(() => ({ status: 0, data: null }))
+			if (![200, 204].includes(rm.status)) {
+				console.warn(`[seats] remove ${SEAT_UID_EXTRA} refused (${rm.status}) — seat state may leak into the next cells`)
+			}
 			await page.reload({ waitUntil: 'domcontentloaded' })
 			await expect(page.locator('#mn-seat-assign-selected')).toBeHidden()
 			await expect(page.locator('#mn-seat-batch-result')).toBeHidden()
@@ -430,8 +442,13 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 				if (licenseSeededByMatrix) {
 					await acquireStateLock('instance-config').catch(() => {})
 					try {
-						await api(page, 'POST', `${API}/license/seats/remove`, { userId: SEAT_UID }).catch(() => {})
-						await api(page, 'POST', `${API}/license/seats/remove`, { userId: SEAT_UID_EXTRA }).catch(() => {})
+						for (const uid of [SEAT_UID, SEAT_UID_EXTRA]) {
+							const rm = await api(page, 'POST', `${API}/license/seats/remove`, { userId: uid })
+								.catch(() => ({ status: 0, data: null }))
+							if (![200, 204].includes(rm.status)) {
+								console.warn(`[license-restore] seat remove ${uid} refused (${rm.status})`)
+							}
+						}
 						seedLicenseViaCli('clear')
 					} catch {
 						/* best-effort licence restore */

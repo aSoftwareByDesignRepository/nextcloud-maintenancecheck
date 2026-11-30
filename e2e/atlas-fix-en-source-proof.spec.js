@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test, expect } from '@playwright/test'
 import { login, primaryCreds } from '../tests/e2e/helpers/auth.js'
+import { dbCleanupEquipmentGraph } from '../tests/e2e/helpers/db.js'
 
 /**
  * Surgical re-capture for fix-mn-vis-en-source-german-vocabulary.
@@ -85,7 +86,14 @@ test.describe('en-source vocabulary fix proof', () => {
 		if (creds) {
 			await login(page, creds)
 			await page.goto(APP, { waitUntil: 'domcontentloaded' }).catch(() => {})
-			await api(page, 'DELETE', `${API}/customers/${customerId}?force=1`).catch(() => {})
+			const res = await api(page, 'DELETE', `${API}/customers/${customerId}?force=1`)
+				.catch(() => ({ status: 0, data: null }))
+			if (![200, 204].includes(res.status)) {
+				console.warn(`[cleanup] DELETE customers/${customerId}?force=1 refused (${res.status}) — marker-scoped SQL backstop`)
+			}
+			// Unconditional backstop: a refused force-delete cannot leak the
+			// customer+equipment fixture into sibling specs.
+			dbCleanupEquipmentGraph(MARKER)
 		}
 		await ctx.close()
 	})
