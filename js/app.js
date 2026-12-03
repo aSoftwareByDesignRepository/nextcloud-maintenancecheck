@@ -734,7 +734,7 @@
 		}
 		var kind = type || 'info';
 		var azcKind = kind === 'error' ? 'error' : (kind === 'success' || kind === 'ok' ? 'success' : (kind === 'warning' ? 'warning' : 'info'));
-		var lifetime = action ? 8000 : (kind === 'error' ? 5000 : 3000);
+		var lifetime = kind === 'error' ? 0 : (action ? 8000 : 3000);
 		/*
 		 * Dedup on kind+text (+action label): an identical toast already showing
 		 * just gets its dismiss timer reset instead of stacking duplicates
@@ -749,14 +749,16 @@
 				if (dupe._mnDismissTimer) {
 					window.clearTimeout(dupe._mnDismissTimer);
 				}
-				dupe._mnDismissTimer = window.setTimeout(function () {
-					dupe.classList.remove('toast--show');
-					window.setTimeout(function () {
-						if (dupe.parentNode) {
-							dupe.parentNode.removeChild(dupe);
-						}
-					}, 300);
-				}, lifetime);
+				if (lifetime) {
+					dupe._mnDismissTimer = window.setTimeout(function () {
+						dupe.classList.remove('toast--show');
+						window.setTimeout(function () {
+							if (dupe.parentNode) {
+								dupe.parentNode.removeChild(dupe);
+							}
+						}, 300);
+					}, lifetime);
+				}
 				return;
 			}
 		}
@@ -786,7 +788,7 @@
 				onClick: function () { remove(); },
 			}),
 		]);
-		var timer = window.setTimeout(remove, lifetime);
+		var timer = lifetime ? window.setTimeout(remove, lifetime) : 0;
 		node._mnDismissTimer = timer;
 		function remove() {
 			window.clearTimeout(timer);
