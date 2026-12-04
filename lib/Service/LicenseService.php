@@ -30,7 +30,7 @@ class LicenseService
 	 * S17: compile-time constant. Flips to 'available' in the release that
 	 * ships after the Play app is live — never admin-editable.
 	 */
-	public const MOBILE_APP_STATUS = 'coming_soon';
+	public const MOBILE_APP_STATUS = 'available';
 
 	/** Cross-request mutex for seat capacity (AC-15 / §8.2 TOCTOU). */
 	private const SEAT_LOCK = 'maintenancecheck/seat_assign';

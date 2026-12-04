@@ -100,7 +100,7 @@ final class LicenseAndSeatsIntegrationTest extends IntegrationTestCase
 		$status = $this->license->status();
 		$this->assertNull($status['state']);
 		$this->assertSame(0, $status['seats']['limit']);
-		$this->assertSame('coming_soon', $status['mobileAppStatus']);
+		$this->assertSame('available', $status['mobileAppStatus']);
 	}
 
 	public function testApplyValidKeyStoresSingleton(): void
