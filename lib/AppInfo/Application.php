@@ -117,6 +117,7 @@ use OCA\MaintenanceCheck\Service\EquipDocStorage;
 use OCA\MaintenanceCheck\Command\SeedReferenceDatasetCommand;
 use OCA\MaintenanceCheck\Command\UpgradeBackupCommand;
 use OCA\MaintenanceCheck\Support\NavGate;
+use OCA\MaintenanceCheck\Capabilities;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -164,6 +165,7 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerCapability(Capabilities::class);
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
 		$context->registerNotifierService(Notifier::class);
 		// ── Mappers ─────────────────────────────────────────────────────
@@ -831,6 +833,7 @@ class Application extends App implements IBootstrap
 				$c->get(\OCP\Security\Bruteforce\IThrottler::class),
 				$c->get(IGroupManager::class),
 				$c->get(IUserSession::class),
+				$c->get(\OCP\L10N\IFactory::class),
 			);
 		});
 

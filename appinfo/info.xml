@@ -387,5 +387,6 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 
 	<background-jobs>
 		<job>OCA\MaintenanceCheck\BackgroundJob\OverdueReminderJob</job>
+		<job>OCA\MaintenanceCheck\BackgroundJob\PushOutboxRetryJob</job>
 	</background-jobs>
 </info>

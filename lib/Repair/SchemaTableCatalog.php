@@ -55,6 +55,7 @@ final class SchemaTableCatalog
 		'mn_wo_signatures',
 		'mn_wo_skills',
 		'mn_work_orders',
+		'mn_push_outbox',
 	];
 
 	/** @var list<string> tables dropped intentionally by later migrations */

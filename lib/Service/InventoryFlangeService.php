@@ -36,6 +36,7 @@ class InventoryFlangeService
 		private readonly IConfig $config,
 		private readonly LoggerInterface $logger,
 		private readonly mixed $issueInvoker = null,
+		private readonly ?StockPushOutboxService $outbox = null,
 	) {
 	}
 
@@ -124,10 +125,6 @@ class InventoryFlangeService
 			return ['sync' => 'ok', 'code' => null];
 		}
 
-		if ($this->issueInvoker === null && !$this->siblingFacadeAvailable()) {
-			return ['sync' => 'unavailable', 'code' => 'sibling_unavailable'];
-		}
-
 		$policy = $this->locationPolicy();
 		// Only the explicit policy sends MN's configured location id.
 		// equipment_default_location lets IV resolve FlangeService default (or fail soft).
@@ -139,14 +136,36 @@ class InventoryFlangeService
 			}
 		}
 
+		if ($this->issueInvoker === null && !$this->siblingFacadeAvailable()) {
+			$this->stageOutbox([
+				'actorUid' => $actorUid,
+				'woId' => $woId,
+				'lines' => $lines,
+				'policy' => $policy,
+				'locationId' => $locationId,
+			], 'sibling_unavailable');
+			return ['sync' => 'unavailable', 'code' => 'sibling_unavailable'];
+		}
+
+		$payload = [
+			'actorUid' => $actorUid,
+			'woId' => $woId,
+			'lines' => $lines,
+			'policy' => $policy,
+			'locationId' => $locationId,
+		];
 		try {
 			$result = $this->invokeIssue($actorUid, $woId, $lines, $policy, $locationId);
 			if ($result->ok) {
+				$this->markOutboxDone($payload);
 				return ['sync' => 'ok', 'code' => $result->code];
 			}
-			return ['sync' => 'failed', 'code' => $result->code ?? 'inventory_sync_failed'];
+			$code = $result->code ?? 'inventory_sync_failed';
+			$this->stageOutbox($payload, (string)$code);
+			return ['sync' => 'failed', 'code' => $code];
 		} catch (\Throwable $e) {
 			$this->logger->warning('F6 StockIssueFacade call failed for WO ' . $woId, ['exception' => $e]);
+			$this->stageOutbox($payload, 'sibling_unavailable');
 			return ['sync' => 'failed', 'code' => 'inventory_sync_failed'];
 		}
 	}
@@ -180,5 +199,31 @@ class InventoryFlangeService
 	protected function siblingFacadeAvailable(): bool
 	{
 		return class_exists(self::FACADE) && class_exists(self::REQUEST);
+	}
+
+	/** @param array{actorUid:string,woId:int,lines:list<array{sku:string,qty:int}>,policy:string,locationId:?int} $payload */
+	private function stageOutbox(array $payload, string $code): void
+	{
+		if ($this->outbox === null) {
+			return;
+		}
+		try {
+			$this->outbox->stageAndPush($payload);
+		} catch (\Throwable $e) {
+			$this->logger->warning('F6 outbox stage failed for WO ' . (int)($payload['woId'] ?? 0), ['exception' => $e->getMessage(), 'code' => $code]);
+		}
+	}
+
+	/** @param array{actorUid:string,woId:int,lines:list<array{sku:string,qty:int}>,policy:string,locationId:?int} $payload */
+	private function markOutboxDone(array $payload): void
+	{
+		if ($this->outbox === null) {
+			return;
+		}
+		try {
+			$this->outbox->stageAndPush($payload); // idempotent: will mark done on push
+		} catch (\Throwable) {
+			// best-effort; the actual push already succeeded
+		}
 	}
 }

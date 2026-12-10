@@ -79,6 +79,7 @@ final class UninstallDropTables implements IRepairStep
 		'mn_wo_signatures',
 		'mn_wo_skills',
 		'mn_work_orders',
+		'mn_push_outbox',
 	];
 
 	// The set of tables that must exist after current migrations —

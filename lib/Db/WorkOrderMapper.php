@@ -464,4 +464,26 @@ class WorkOrderMapper extends QBMapper
 		$result->closeCursor();
 		return $count;
 	}
+
+	public function countByStatus(string $status): int
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('id', 'cnt'))->from($this->getTableName())
+			->where($qb->expr()->eq('status', $qb->createNamedParameter($status)));
+		$result = $qb->executeQuery();
+		$count = (int)($result->fetchOne() ?: 0);
+		$result->closeCursor();
+		return $count;
+	}
+
+	public function countByInventorySync(string $sync): int
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('id', 'cnt'))->from($this->getTableName())
+			->where($qb->expr()->eq('inventory_sync', $qb->createNamedParameter($sync)));
+		$result = $qb->executeQuery();
+		$count = (int)($result->fetchOne() ?: 0);
+		$result->closeCursor();
+		return $count;
+	}
 }
