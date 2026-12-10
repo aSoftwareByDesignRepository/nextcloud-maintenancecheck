@@ -266,7 +266,7 @@ OC.L10N.register(
 	"Choose a Nextcloud user from the list." : "Wybierz użytkownika Nextcloud z listy.",
 	"Choose a passphrase of at least 12 characters." : "Wybierz frazę o długości co najmniej 12 znaków.",
 	"Choose exactly" : "Wybierz dokładnie",
-	"Choose which people may use %1$s. Only assigned users can sign in from their companion device." : "Wybierz, kto może używać %1$s. Tylko przypisani użytkownicy mogą logować się ze urządzenia towarzyszącego.",
+	"Choose which people may use %1$s. Only assigned users can sign in from their companion device." : "Wybierz, kto może używać %1$s. Tylko przypisani użytkownicy mogą logować się ze swojego urządzenia towarzyszącego.",
 	"City" : "Miasto",
 	"Class" : "Klasa",
 	"Claude on my laptop" : "Claude na moim laptopie",
