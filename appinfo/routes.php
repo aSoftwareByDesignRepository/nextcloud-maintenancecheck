@@ -6,6 +6,7 @@ return [
 	'routes' => [
 		// ── Pages ──────────────────────────────────────────────────────
 		['name' => 'page#due', 'url' => '/', 'verb' => 'GET'],
+		['name' => 'page#dismissAttentionTeacher', 'url' => '/attention-teacher/dismiss', 'verb' => 'POST'],
 		['name' => 'page#dueAlias', 'url' => '/due', 'verb' => 'GET'],
 		['name' => 'page#customers', 'url' => '/customers', 'verb' => 'GET'],
 		['name' => 'page#customer', 'url' => '/customers/{id}', 'verb' => 'GET', 'requirements' => ['id' => '\\d+']],
@@ -71,6 +72,7 @@ return [
 		['name' => 'config#saveAccess', 'url' => '/api/config/access', 'verb' => 'POST'],
 		['name' => 'config#saveOffice', 'url' => '/api/config/office', 'verb' => 'POST'],
 		['name' => 'config#saveInventoryFlange', 'url' => '/api/config/inventory-flange', 'verb' => 'POST'],
+		['name' => 'config#retryPushOutbox', 'url' => '/api/config/push-outbox/retry', 'verb' => 'POST'],
 		['name' => 'config#savePolicies', 'url' => '/api/config/policies', 'verb' => 'POST'],
 		['name' => 'config#userAccess', 'url' => '/api/config/user-access', 'verb' => 'GET'],
 		['name' => 'config#searchUsers', 'url' => '/api/users/search', 'verb' => 'GET'],

@@ -221,7 +221,9 @@ class InventoryFlangeService
 			return;
 		}
 		try {
-			$this->outbox->stageAndPush($payload); // idempotent: will mark done on push
+			// The direct push already succeeded — record done without a
+			// second push (FM-05: one push path, dedupe is the safety net).
+			$this->outbox->stageDone($payload);
 		} catch (\Throwable) {
 			// best-effort; the actual push already succeeded
 		}

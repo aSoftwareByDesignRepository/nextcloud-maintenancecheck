@@ -25,7 +25,7 @@ final class SettingsUnderpagesContractTest extends TestCase
 	{
 		$ids = SettingsSections::ids();
 		$this->assertSame(
-			['access', 'roles', 'inventory', 'policies', 'capacity', 'license', 'transfer', 'support', 'agent'],
+			['access', 'roles', 'inventory', 'connected-apps', 'policies', 'capacity', 'license', 'transfer', 'support', 'agent'],
 			$ids
 		);
 		$this->assertSame('access', SettingsSections::DEFAULT);
@@ -112,6 +112,11 @@ final class SettingsUnderpagesContractTest extends TestCase
 				$this->assertStringContainsString('parts/settings/agent.php', $html, 'agent must include the synced partial');
 				$syncedAgent = (string)file_get_contents($this->root . '/templates/parts/settings/agent.php');
 				$this->assertStringContainsString('agentAccess', $syncedAgent);
+			} elseif ($id === 'connected-apps') {
+				// FM-04 read-only probe (server-rendered, no form/JS host).
+				$this->assertStringContainsString('mn-card', $html, 'connected-apps must render as a card');
+				$this->assertStringContainsString("t('Connected apps')", $html);
+				$this->assertStringContainsString('class_exists', $html, 'connected-apps must class-guard siblings');
 			} else {
 				$this->assertStringContainsString('support-us-section.php', $html, 'support must include Support & us');
 				$supportUs = (string)file_get_contents($this->root . '/templates/parts/support-us-section.php');

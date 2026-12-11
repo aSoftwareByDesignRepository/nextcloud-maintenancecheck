@@ -1599,6 +1599,24 @@ OC.L10N.register(
 	"{from}–{to} of {total}" : "{from}–{to} de {total}",
 	"{label} (required)" : "{label} (obrigatório)",
 	"{name} (deactivated)" : "{name} (desativado)",
-	"“{name}” still has {children}. Deleting the customer removes all of it permanently." : "“{name}” ainda conta com {children}. Excluir o cliente remove tudo permanentemente."
+	"“{name}” still has {children}. Deleting the customer removes all of it permanently." : "“{name}” ainda conta com {children}. Excluir o cliente remove tudo permanentemente.",
+	"Connected apps" : "Aplicativos conectados",
+	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"App" : "App",
+	"Live" : "Ativo",
+	"Not installed \/ integration not available" : "Não instalado \/ integração indisponível",
+	"Needs attention" : "Precisa de atenção",
+	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Retry now" : "Tentar novamente agora",
+	"InventoryCheck (stock issue)" : "InventoryCheck (saída de estoque)",
+	"CustomerCheck (customers)" : "CustomerCheck (clientes)",
+	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck (tempo de trabalho)",
+	"TourCheck (tours \/ field service)" : "TourCheck (rotas \/ serviço de campo)",
+	"Muted (admin off)" : "Muted (admin off)",
+	"Draft work orders to triage" : "Draft work orders to triage",
+	"Inventory pushes that failed" : "Inventory pushes that failed",
+	"The stock issue did not go through — retrying sends it again." : "The stock issue did not go through — retrying sends it again."
 	}
 );

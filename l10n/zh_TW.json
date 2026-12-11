@@ -1643,6 +1643,24 @@
 		"{from}–{to} of {total}": "{from}–{to} / {total}",
 		"{label} (required)": "{label}（必填）",
 		"{name} (deactivated)": "{name}（已停用）",
-		"“{name}” still has {children}. Deleting the customer removes all of it permanently.": "“{name}”仍有 {children}。刪除客戶將永久移除全部。"
+		"“{name}” still has {children}. Deleting the customer removes all of it permanently.": "“{name}”仍有 {children}。刪除客戶將永久移除全部。",
+		"Connected apps": "已連線的應用程式",
+		"Which other Check apps are installed and whether the connection is live.": "Which other Check apps are installed and whether the connection is live.",
+		"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+		"No other Check apps installed. When you add more, they show up here automatically.": "No other Check apps installed. When you add more, they show up here automatically.",
+		"App": "應用程式",
+		"Live": "已啟用",
+		"Not installed / integration not available": "未安裝 / 整合無法使用",
+		"Needs attention": "需要處理",
+		"Items that need your decision. Nothing counts until you confirm.": "Items that need your decision. Nothing counts until you confirm.",
+		"Retry now": "立即重試",
+		"InventoryCheck (stock issue)": "InventoryCheck（庫存出庫）",
+		"CustomerCheck (customers)": "CustomerCheck（客戶）",
+		"ArbeitszeitCheck (working time)": "ArbeitszeitCheck（工作時間）",
+		"TourCheck (tours / field service)": "TourCheck（路線 / 外勤服務）",
+		"Muted (admin off)": "Muted (admin off)",
+		"Draft work orders to triage": "Draft work orders to triage",
+		"Inventory pushes that failed": "Inventory pushes that failed",
+		"The stock issue did not go through — retrying sends it again.": "The stock issue did not go through — retrying sends it again."
 	}
 }

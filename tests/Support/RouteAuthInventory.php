@@ -68,6 +68,8 @@ final class RouteAuthInventory
 			'page#tours' => 'page_l2_tours_scoped',
 			'page#kpi' => 'page_office',
 			'page#exceptions' => 'page_office',
+			// FM-02 one-teacher dismiss: own user value only, any L2 app user.
+			'page#dismissAttentionTeacher' => 'l2_read',
 			'customer#index' => 'l2_read',
 			'customer#show' => 'l2_read',
 			'customer#create' => 'office',
@@ -104,6 +106,8 @@ final class RouteAuthInventory
 			'config#saveAccess' => 'app_admin',
 			'config#saveOffice' => 'app_admin',
 			'config#saveInventoryFlange' => 'app_admin',
+			// FM-05 manual retry: controller gates office/app-admin/system-admin.
+			'config#retryPushOutbox' => 'office',
 			'config#savePolicies' => 'app_admin',
 			'config#userAccess' => 'office',
 			'config#searchUsers' => 'app_admin',

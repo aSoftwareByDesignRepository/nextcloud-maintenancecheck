@@ -1595,6 +1595,24 @@ OC.L10N.register(
 	"{from}–{to} of {total}" : "{from}–{to} из {total}",
 	"{label} (required)" : "{label} (обязательно)",
 	"{name} (deactivated)" : "{name} (деактивировано)",
-	"“{name}” still has {children}. Deleting the customer removes all of it permanently." : "У «{name}» всё ещё есть {children}. Удаление клиента навсегда удалит всё это."
+	"“{name}” still has {children}. Deleting the customer removes all of it permanently." : "У «{name}» всё ещё есть {children}. Удаление клиента навсегда удалит всё это.",
+	"Connected apps" : "Подключённые приложения",
+	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"App" : "Приложение",
+	"Live" : "Активно",
+	"Not installed \/ integration not available" : "Не установлено \/ интеграция недоступна",
+	"Needs attention" : "Требуется внимание",
+	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Retry now" : "Повторить сейчас",
+	"InventoryCheck (stock issue)" : "InventoryCheck (выдача со склада)",
+	"CustomerCheck (customers)" : "CustomerCheck (клиенты)",
+	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck (рабочее время)",
+	"TourCheck (tours \/ field service)" : "TourCheck (маршруты \/ выездной сервис)",
+	"Muted (admin off)" : "Muted (admin off)",
+	"Draft work orders to triage" : "Draft work orders to triage",
+	"Inventory pushes that failed" : "Inventory pushes that failed",
+	"The stock issue did not go through — retrying sends it again." : "The stock issue did not go through — retrying sends it again."
 	}
 );

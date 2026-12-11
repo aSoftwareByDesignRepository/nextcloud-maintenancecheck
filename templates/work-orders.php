@@ -33,6 +33,51 @@ $qsSteps = [
 ];
 require __DIR__ . '/parts/page-quickstart.php';
 ?>
+<?php
+// Suite conveyor FM-02: act-only attention items, hidden at zero.
+$mnAttentionItems = is_array($_['attentionItems'] ?? null) ? $_['attentionItems'] : [];
+$mnAttentionLabels = [
+	'attention.work_orders_triage' => $l->t('Draft work orders to triage'),
+	'attention.inventory_sync_failed' => $l->t('Inventory pushes that failed'),
+];
+?>
+<?php if ($mnAttentionItems !== []): ?>
+<section class="mn-card mn-attention" id="mn-attention" aria-labelledby="mn-attention-title">
+	<h2 id="mn-attention-title" class="mn-card__title"><?php p($l->t('Needs attention')); ?></h2>
+	<?php if (empty($_['attentionTeacherDismissed'])): ?>
+	<p class="mn-attention__teacher" id="mn-attention-teacher">
+		<?php p($l->t('Items that need your decision. Nothing counts until you confirm.')); ?>
+		<button type="button" class="button mn-attention__teacher-dismiss" data-attention-teacher-dismiss aria-label="<?php p($l->t('Dismiss')); ?>"><?php p($l->t('Dismiss')); ?></button>
+	</p>
+	<?php endif; ?>
+	<ul class="mn-attention__list" role="status">
+		<?php foreach ($mnAttentionItems as $mnAtt): ?>
+			<?php
+			$mnAttKind = (string)($mnAtt['kind'] ?? '');
+			$mnAttCount = max(0, (int)($mnAtt['count'] ?? 0));
+			$mnAttLabelKey = (string)($mnAtt['labelKey'] ?? '');
+			$mnAttLabel = $mnAttentionLabels[$mnAttLabelKey] ?? $mnAttLabelKey;
+			$mnAttUrl = (string)($mnAtt['url'] ?? '');
+			$mnAttSeverity = (string)($mnAtt['severity'] ?? 'info');
+			?>
+			<li class="mn-attention__item mn-attention__item--<?php p($mnAttSeverity === 'warn' ? 'warn' : 'info'); ?>">
+				<a class="mn-attention__link" href="<?php p($mnAttUrl); ?>">
+					<span class="mn-attention__count" aria-hidden="true"><?php p((string)$mnAttCount); ?></span>
+					<span class="mn-attention__label"><?php p($mnAttLabel); ?></span>
+				</a>
+				<?php if ($mnAttKind === 'push_failed'): ?>
+					<span class="mn-attention__error"><?php p($l->t('The stock issue did not go through — retrying sends it again.')); ?></span>
+					<form class="mn-attention__retry" method="post" action="<?php p((string)($_['attentionRetryUrl'] ?? '')); ?>">
+						<input type="hidden" name="requesttoken" value="<?php p((string)($_['requesttoken'] ?? '')); ?>">
+						<input type="hidden" name="redirectTo" value="<?php p((string)($_['attentionRetryRedirect'] ?? '')); ?>">
+						<button type="submit" class="mn-attention__retry-btn"><?php p($l->t('Retry now')); ?></button>
+					</form>
+				<?php endif; ?>
+			</li>
+		<?php endforeach; ?>
+	</ul>
+</section>
+<?php endif; ?>
 <section class="mn-card mn-filter-panel" aria-labelledby="mn-wo-filter-title">
 	<header class="mn-filter-panel__head">
 		<h2 id="mn-wo-filter-title"><?php p($l->t('Filter')); ?></h2>

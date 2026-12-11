@@ -10,6 +10,7 @@ use OCP\AppFramework\Db\Entity;
 class PushOutbox extends Entity
 {
 	public const STATUS_PENDING = 'pending';
+	public const STATUS_PROCESSING = 'processing';
 	public const STATUS_DONE = 'done';
 	public const STATUS_FAILED = 'failed';
 

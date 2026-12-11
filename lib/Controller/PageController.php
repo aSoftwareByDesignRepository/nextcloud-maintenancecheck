@@ -298,6 +298,12 @@ class PageController extends Controller
 				? $this->l->t('Administrator')
 				: ($isOffice ? $this->l->t('Office') : $this->l->t('Technician')),
 			'urlsJson' => json_encode($this->urls(), JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP),
+			// Suite conveyor FM-02: act-only attention items (hidden at zero
+			// by the template). Deep links resolved server-side (NN-I).
+			'attentionItems' => $this->loadAttentionItems($uid),
+			'attentionTeacherDismissed' => $this->attentionTeacherDismissed($uid),
+			'attentionRetryUrl' => $this->urlGenerator->linkToRoute('maintenancecheck.config.retryPushOutbox'),
+			'attentionRetryRedirect' => $this->urlGenerator->linkToRoute('maintenancecheck.page.workOrders'),
 			'settingsSections' => SettingsSections::all($this->l),
 			'settingsSection' => '',
 			'settingsSectionUrls' => $this->settingsSectionUrls(),
@@ -305,6 +311,56 @@ class PageController extends Controller
 		$params['pageId'] = $pageId;
 
 		return new TemplateResponse(Application::APP_ID, $template, $params);
+	}
+
+	/**
+	 * Suite conveyor FM-02: attention items for this actor, deep links
+	 * resolved server-side via linkToRoute (NN-I: never a raw href).
+	 *
+	 * @return list<array{kind:string,count:int,labelKey:string,severity:string,url:string,viewCount:int}>
+	 */
+	private function loadAttentionItems(string $userId): array
+	{
+		try {
+			$facade = \OCP\Server::get(\OCA\MaintenanceCheck\Public\MnAttentionReadFacade::class);
+			$items = $facade->itemsForActor($userId);
+		} catch (\Throwable) {
+			return [];
+		}
+		$out = [];
+		foreach ($items as $item) {
+			if (!is_array($item)) {
+				continue;
+			}
+			$url = $this->resolveAttentionDeepLink((string)($item['deepLink'] ?? ''));
+			if ($url === null) {
+				continue;
+			}
+			$out[] = [
+				'kind' => (string)($item['kind'] ?? ''),
+				'count' => max(0, (int)($item['count'] ?? 0)),
+				'labelKey' => (string)($item['labelKey'] ?? ''),
+				'severity' => (string)($item['severity'] ?? 'info'),
+				'url' => $url,
+				'viewCount' => max(0, (int)($item['viewCount'] ?? 0)),
+			];
+		}
+		return $out;
+	}
+
+	private function resolveAttentionDeepLink(string $deepLink): ?string
+	{
+		if (!preg_match('/^([a-z0-9_]+)\.([A-Za-z0-9_.-]+)(#[A-Za-z0-9_-]+)?$/', $deepLink, $m)) {
+			return null;
+		}
+		$app = $m[1];
+		$route = $m[2];
+		$fragment = $m[3] ?? '';
+		try {
+			return $this->urlGenerator->linkToRoute($app . '.' . $route) . $fragment;
+		} catch (\Throwable) {
+			return null;
+		}
 	}
 
 	/**
@@ -397,5 +453,45 @@ class PageController extends Controller
 				'users' => preg_replace('#/x/skills$#', '', $route('skill.userSkills', ['uid' => 'x'])),
 			],
 		];
+	}
+
+	/** FM-02 one-teacher flag (per-user app value; shown once, then never). */
+	private function attentionTeacherDismissed(string $userId): bool
+	{
+		if ($userId === '') {
+			return false;
+		}
+		try {
+			return $this->config
+				->getUserValue($userId, Application::APP_ID, 'attention_teacher_dismissed', '0') === '1';
+		} catch (\Throwable) {
+			return false;
+		}
+	}
+
+	/**
+	 * FM-02: dismiss the attention one-teacher line for the session user.
+	 * CSRF-protected by framework default; writes only the caller's own
+	 * user value - no cross-user surface.
+	 */
+	#[NoAdminRequired]
+	public function dismissAttentionTeacher(): \OCP\AppFramework\Http\JSONResponse
+	{
+		// uid accessor throws when unauthenticated - map that to a clean 401.
+		try {
+			$userId = $this->access->currentUserId();
+		} catch (\Throwable) {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 401);
+		}
+		if ($userId === '') {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 401);
+		}
+		try {
+			$this->config
+				->setUserValue($userId, Application::APP_ID, 'attention_teacher_dismissed', '1');
+		} catch (\Throwable) {
+			return new \OCP\AppFramework\Http\JSONResponse(['ok' => false], 500);
+		}
+		return new \OCP\AppFramework\Http\JSONResponse(['ok' => true]);
 	}
 }

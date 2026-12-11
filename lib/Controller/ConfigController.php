@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\MaintenanceCheck\Controller;
 
 use OCA\MaintenanceCheck\AppInfo\Application;
+use OCA\MaintenanceCheck\Exception\PermissionDeniedException;
 use OCA\MaintenanceCheck\Exception\ValidationException;
 use OCA\MaintenanceCheck\Service\AccessControlService;
 use OCA\MaintenanceCheck\Service\InventoryFlangeService;
@@ -13,7 +14,9 @@ use OCA\MaintenanceCheck\Support\GroupDirectorySearch;
 use OCA\MaintenanceCheck\Support\UserDirectorySearch;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\Server;
 use OCP\IGroupManager;
 use OCP\IRequest;
 use OCP\IUserManager;
@@ -165,6 +168,49 @@ class ConfigController extends Controller
 		}
 
 		return $this->index();
+	}
+
+	/**
+	 * FM-05/FM-02: manual retry of a terminally failed F6 inventory push.
+	 * Enqueue-only — flips the outbox row failed → pending; the next drain
+	 * tick pushes. Permission mirrors the FM-01 act gate (office / app
+	 * admin / system admin — the same actors who see the failed item).
+	 * CSRF-guarded by the AppFramework (POST) and user-rate-limited.
+	 */
+	#[NoAdminRequired]
+	#[UserRateLimit(limit: 10, period: 60)]
+	public function retryPushOutbox(): JSONResponse|\OCP\AppFramework\Http\RedirectResponse
+	{
+		$actor = $this->access->currentUserId();
+		if (!$this->access->isOffice($actor) && !$this->access->isAppAdmin($actor) && !$this->access->isSystemAdmin($actor)) {
+			throw new PermissionDeniedException();
+		}
+		$body = $this->request->getParams();
+		$outbox = Server::get(\OCA\MaintenanceCheck\Service\StockPushOutboxService::class);
+		$woIdRaw = $body['woId'] ?? null;
+		if ($woIdRaw === null || $woIdRaw === '') {
+			// Aggregate banner retry: requeue every failed F6 push.
+			$requeued = $outbox->retryAllFailed();
+			$result = ['ok' => true, 'requeuedAll' => $requeued];
+		} else {
+			if (!is_int($woIdRaw) && !(is_string($woIdRaw) && ctype_digit($woIdRaw))) {
+				throw new ValidationException('validation_failed', 'woId must be a positive integer.', [
+					['field' => 'woId', 'code' => 'invalid_type'],
+				]);
+			}
+			$woId = (int)$woIdRaw;
+			if ($woId < 1) {
+				throw new ValidationException('validation_failed', 'woId must be a positive integer.', [
+					['field' => 'woId', 'code' => 'invalid_type'],
+				]);
+			}
+			$result = ['ok' => true, 'woId' => $woId, 'requeued' => $outbox->retryFailed($woId)];
+		}
+		$redirectTo = trim((string)($body['redirectTo'] ?? ''));
+		if ($redirectTo !== '' && preg_match('#^/apps/[a-z0-9_]+/[A-Za-z0-9_./-]*$#', $redirectTo) === 1 && !str_contains($redirectTo, '..')) {
+			return new \OCP\AppFramework\Http\RedirectResponse($redirectTo);
+		}
+		return new JSONResponse($result);
 	}
 
 	/**

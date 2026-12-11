@@ -54,6 +54,7 @@ use OCA\MaintenanceCheck\Middleware\AppAccessMiddleware;
 use OCA\MaintenanceCheck\Repair\EnsureAgentTables;
 use OCA\MaintenanceCheck\Repair\UninstallAgentTables;
 use OCA\MaintenanceCheck\Repair\EnsureMaintenanceCheckSchema;
+use OCA\MaintenanceCheck\Repair\BackfillFailedInventorySyncPushOutbox;
 use OCA\MaintenanceCheck\Repair\SeedBuiltinProcedurePacks;
 use OCA\MaintenanceCheck\Repair\UninstallDropTables;
 use OCA\MaintenanceCheck\Service\AccessControlService;
@@ -72,7 +73,9 @@ use OCA\MaintenanceCheck\Service\EquipmentService;
 use OCA\MaintenanceCheck\Service\EvidenceStorage;
 use OCA\MaintenanceCheck\Service\InputValidator;
 use OCA\MaintenanceCheck\Service\IntervalCalculator;
+use OCA\MaintenanceCheck\Db\PushOutboxMapper;
 use OCA\MaintenanceCheck\Service\InventoryFlangeService;
+use OCA\MaintenanceCheck\Service\StockPushOutboxService;
 use OCA\MaintenanceCheck\Service\KitReadiness;
 use OCA\MaintenanceCheck\Service\KitService;
 use OCA\MaintenanceCheck\Service\LicenseService;
@@ -130,6 +133,7 @@ use OCP\IURLGenerator;
 use OCP\IUserManager;
 use OCP\IUserSession;
 use OCP\L10N\IFactory;
+use OCA\MaintenanceCheck\Repair\VerifyDeployedTree;
 
 // Dompdf lives in the app-local vendor directory. Nextcloud only autoloads
 // OCA\* classes, so the app must load its own composer autoloader.
@@ -165,6 +169,9 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		$context->registerCapability(Capabilities::class);
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
 		$context->registerNotifierService(Notifier::class);
@@ -386,10 +393,22 @@ class Application extends App implements IBootstrap
 				$c->get(Clock::class),
 			);
 		});
+		$context->registerService(StockPushOutboxService::class, static function ($c): StockPushOutboxService {
+			return new StockPushOutboxService(
+				$c->get(IConfig::class),
+				$c->get(PushOutboxMapper::class),
+				$c->get(ITimeFactory::class),
+				$c->get(LoggerInterface::class),
+			);
+		});
 		$context->registerService(InventoryFlangeService::class, static function ($c): InventoryFlangeService {
+			// FM-05: the outbox must be wired in production — without it the
+			// flange staged nothing and failed pushes were lost.
 			return new InventoryFlangeService(
 				$c->get(IConfig::class),
 				$c->get(LoggerInterface::class),
+				null,
+				$c->get(StockPushOutboxService::class),
 			);
 		});
 		$context->registerService(ProjectCheckHoursDeepLinkService::class, static function ($c): ProjectCheckHoursDeepLinkService {
@@ -760,6 +779,14 @@ class Application extends App implements IBootstrap
 				$c->get(BuiltinProcedurePackSeeder::class),
 			);
 		});
+		$context->registerService(BackfillFailedInventorySyncPushOutbox::class, static function ($c): BackfillFailedInventorySyncPushOutbox {
+			return new BackfillFailedInventorySyncPushOutbox(
+				$c->get(IDBConnection::class),
+				$c->get(IConfig::class),
+				$c->get(ITimeFactory::class),
+				$c->get(LoggerInterface::class),
+			);
+		});
 		$context->registerService(UninstallDropTables::class, static function ($c): UninstallDropTables {
 			return new UninstallDropTables(
 				$c->get(IDBConnection::class),
@@ -793,7 +820,9 @@ class Application extends App implements IBootstrap
 				$c->get(LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\MaintenanceCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\MaintenanceCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'maintenancecheck'));
+		$context->registerService(\OCA\MaintenanceCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\MaintenanceCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(IConfig::class), 'maintenancecheck',
+			$c->get(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\MaintenanceCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\MaintenanceCheck\ConfigTransfer\TransferReceiptStore($c->get(IConfig::class), 'maintenancecheck'));
 		$context->registerService(\OCA\MaintenanceCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\MaintenanceCheck\ConfigTransfer\TransferService {
 			return new \OCA\MaintenanceCheck\ConfigTransfer\TransferService(
@@ -880,7 +909,8 @@ class Application extends App implements IBootstrap
 				$c->get(LoggerInterface::class),
 				'maintenancecheck',
 				$c->query(\OCA\MaintenanceCheck\Agent\AgentWebhookDispatcher::class),
-				$c->get(\OCA\MaintenanceCheck\Agent\AgentAccessGate::class)
+				$c->get(\OCA\MaintenanceCheck\Agent\AgentAccessGate::class),
+				$c->get(\OCP\L10N\IFactory::class),
 			);
 		});
 		$context->registerMiddleware(\OCA\MaintenanceCheck\Middleware\AgentAuthMiddleware::class);

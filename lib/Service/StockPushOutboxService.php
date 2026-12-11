@@ -62,14 +62,16 @@ class StockPushOutboxService
 	public function pushRow(PushOutbox $row): string
 	{
 		$now = $this->timeFactory->getTime();
-		if (!$this->outbox->claimForDrain($row, $now) && $row->getStatus() !== PushOutbox::STATUS_PENDING) {
+		// FM-05 AC-3: admin toggle off → no pushes attempted and rows stay
+		// pending untouched (no attempts burned while the flange is off).
+		if (!$this->isEnabled()) {
+			return 'pending';
+		}
+		if (!$this->outbox->claimForDrain($row, $now)) {
 			$fresh = $this->outbox->findBySrc($row->getSrcApp(), $row->getSrcRef());
 			return $fresh?->getStatus() === PushOutbox::STATUS_DONE ? 'ok' : 'skipped';
 		}
-		if (!$this->isEnabled()) {
-			$this->outbox->markFailed($row, 'flange_disabled', $now, false);
-			return 'failed';
-		}
+		$row->setStatus(PushOutbox::STATUS_PROCESSING);
 		if (!$this->facadeAvailable()) {
 			$this->outbox->markFailed($row, 'sibling_unavailable', $now, $row->getAttempts() + 1 >= self::MAX_ATTEMPTS);
 			return 'failed';
@@ -98,12 +100,83 @@ class StockPushOutboxService
 		}
 		if (is_object($result) && ($result->ok ?? false)) {
 			$this->outbox->markDone($row, $now);
+			$this->syncWorkOrderFlag($payload);
 			return 'ok';
 		}
 		$code = is_object($result) ? (string)($result->code ?? 'inventory_sync_failed') : 'inventory_sync_failed';
 		$terminal = $row->getAttempts() + 1 >= self::MAX_ATTEMPTS;
 		$this->outbox->markFailed($row, $code, $now, $terminal);
 		return 'failed';
+	}
+
+	/**
+	 * Record an already-pushed payload as done without pushing again
+	 * (the direct flange call succeeded; owner-side dedupe would converge
+	 * a re-push, but the outbox must not become a second push path).
+	 *
+	 * @param array{actorUid:string,woId:int,lines:list<array{sku:string,qty:int}>,policy:string,locationId:?int} $payload
+	 */
+	public function stageDone(array $payload): void
+	{
+		$srcRef = 'wo:' . (int)($payload['woId'] ?? 0) . ':f6';
+		try {
+			$row = $this->outbox->insertPending(
+				'maintenancecheck',
+				$srcRef,
+				json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+				$this->timeFactory->getTime(),
+			);
+		} catch (\Throwable $e) {
+			$this->logger->warning('maintenancecheck F6 outbox stageDone failed', ['exception' => $e->getMessage(), 'woId' => $payload['woId'] ?? 0]);
+			return;
+		}
+		if ($row->getStatus() === PushOutbox::STATUS_PENDING) {
+			$this->outbox->markDone($row, $this->timeFactory->getTime());
+		}
+	}
+
+	/**
+	 * Manual retry (FM-02 AC-3): enqueue-only flip failed → pending for one
+	 * work order's F6 push. The next drain tick attempts the push; this
+	 * method never pushes inline, so a down sibling cannot be hammered.
+	 */
+	public function retryFailed(int $woId): bool
+	{
+		if ($woId < 1) {
+			return false;
+		}
+		return $this->outbox->requeueFailed('maintenancecheck', 'wo:' . $woId . ':f6', $this->timeFactory->getTime());
+	}
+
+	/** Retry-all variant for the aggregate FM-02 banner (enqueue-only). */
+	public function retryAllFailed(): int
+	{
+		return $this->outbox->requeueAllFailed('maintenancecheck', $this->timeFactory->getTime());
+	}
+
+	/**
+	 * Best-effort: once a drained push lands, clear the source WO's
+	 * inventory_sync flag so FM-01 stops reporting it as failed.
+	 *
+	 * @param array<string, mixed> $payload
+	 */
+	private function syncWorkOrderFlag(array $payload): void
+	{
+		$woId = (int)($payload['woId'] ?? 0);
+		if ($woId < 1) {
+			return;
+		}
+		try {
+			$db = Server::get(\OCP\IDBConnection::class);
+			$qb = $db->getQueryBuilder();
+			$qb->update('mn_work_orders')
+				->set('inventory_sync', $qb->createNamedParameter('ok'))
+				->set('inventory_sync_code', $qb->createNamedParameter(null))
+				->where($qb->expr()->eq('id', $qb->createNamedParameter($woId, \OCP\DB\QueryBuilder\IQueryBuilder::PARAM_INT)));
+			$qb->executeStatement();
+		} catch (\Throwable $e) {
+			$this->logger->debug('maintenancecheck F6 WO sync flag update failed', ['exception' => $e->getMessage(), 'woId' => $woId]);
+		}
 	}
 
 	public function drain(int $limit = 100): int

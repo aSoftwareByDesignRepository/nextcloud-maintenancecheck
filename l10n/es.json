@@ -1664,6 +1664,24 @@
 		"{from}–{to} of {total}": "{from}-{to} de {total}",
 		"{label} (required)": "{label} (requerido)",
 		"{name} (deactivated)": "{name} (desactivado)",
-		"“{name}” still has {children}. Deleting the customer removes all of it permanently.": "“{name}” todavía tiene {children}. Eliminar al cliente elimina todo de forma permanente."
+		"“{name}” still has {children}. Deleting the customer removes all of it permanently.": "“{name}” todavía tiene {children}. Eliminar al cliente elimina todo de forma permanente.",
+		"Connected apps": "Aplicaciones conectadas",
+		"Which other Check apps are installed and whether the connection is live.": "Which other Check apps are installed and whether the connection is live.",
+		"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+		"No other Check apps installed. When you add more, they show up here automatically.": "No other Check apps installed. When you add more, they show up here automatically.",
+		"App": "App",
+		"Live": "Activo",
+		"Not installed / integration not available": "No instalada / integración no disponible",
+		"Needs attention": "Necesita atención",
+		"Items that need your decision. Nothing counts until you confirm.": "Items that need your decision. Nothing counts until you confirm.",
+		"Retry now": "Reintentar ahora",
+		"InventoryCheck (stock issue)": "InventoryCheck (salida de inventario)",
+		"CustomerCheck (customers)": "CustomerCheck (clientes)",
+		"ArbeitszeitCheck (working time)": "ArbeitszeitCheck (tiempo de trabajo)",
+		"TourCheck (tours / field service)": "TourCheck (rutas / servicio de campo)",
+		"Muted (admin off)": "Muted (admin off)",
+		"Draft work orders to triage": "Draft work orders to triage",
+		"Inventory pushes that failed": "Inventory pushes that failed",
+		"The stock issue did not go through — retrying sends it again.": "The stock issue did not go through — retrying sends it again."
 	}
 }

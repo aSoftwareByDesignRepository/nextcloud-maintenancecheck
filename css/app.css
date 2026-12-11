@@ -3728,3 +3728,17 @@ textarea {
 		border: 1px solid ButtonText;
 	}
 }
+
+/* Suite conveyor FM-02: needs-attention banner (hidden at zero). */
+.mn-attention__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mn-attention__teacher { color: var(--color-text-maxcontrast); margin: 0 0 8px; }
+.mn-attention__teacher-dismiss { margin-inline-start: 8px; }
+.mn-attention { margin-bottom: 16px; }
+.mn-attention__label { flex: 1; }
+.mn-attention__error { color: var(--color-text-maxcontrast); font-size: 0.9em; }
+.mn-attention__retry { margin-top: 4px; }
+.mn-attention__item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mn-space-2); }
+.mn-attention__link { display: inline-flex; align-items: center; gap: var(--mn-space-2); min-height: 44px; text-decoration: none; }
+.mn-attention__link:focus-visible { outline: 2px solid var(--mn-focus, Highlight); outline-offset: 2px; }
+.mn-attention__count { font-weight: 700; }
+.mn-attention__retry-btn { min-height: 44px; min-width: 44px; }

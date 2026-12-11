@@ -32,6 +32,7 @@ final class SettingsSections
 			'access',
 			'roles',
 			'inventory',
+			'connected-apps',
 			'policies',
 			'capacity',
 			'license',
@@ -72,6 +73,13 @@ final class SettingsSections
 				'hint' => $l->t('Optional stock deduction when a compatible inventory app is installed. Off by default.'),
 				'icon' => 'package',
 				'hasJsHost' => true,
+			],
+			[
+				'id' => 'connected-apps',
+				'title' => $l->t('Connected apps'),
+				'hint' => $l->t('Which other Check apps are installed and whether the connection is live.'),
+				'icon' => 'link',
+				'hasJsHost' => false,
 			],
 			[
 				'id' => 'policies',
