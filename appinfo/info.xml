@@ -14,7 +14,7 @@
 	<summary lang="nl">Houd onderhoudsbezoeken op schema in uw Nextcloud, met een vervalbord, werkorders en een Servicebericht-PDF</summary>
 	<summary lang="it">Tenga in programma le visite di manutenzione nella Sua Nextcloud con quadro delle scadenze, ordini di lavoro e un PDF Servicebericht.</summary>
 	<summary lang="pl">Proszę utrzymywać wizyty konserwacyjne zgodnie z harmonogramem w Państwa Nextcloud dzięki tablicy terminów, zleceniom roboczym i PDF Servicebericht.</summary>
-	<summary lang="sv">Missa aldrig ett underhållsbesök igen: förfallotavla, arbetsorder och servicerapport i er Nextcloud</summary>
+	<summary lang="sv">Håll underhållsbesök i tid i er Nextcloud med en förfallotavla, arbetsordrar och en Servicebericht-PDF.</summary>
 	<summary lang="nb">Aldri glipp av et vedlikeholdsbesøk igjen: forfallstavle, arbeidsordrer og servicerapport i Nextcloud-en deres</summary>
 	<summary lang="pt">Mantenham as visitas de manutenção em dia no vosso Nextcloud com um quadro de vencimentos, ordens de serviço e um PDF Servicebericht.</summary>
 	<summary lang="ru">Хватит пропускать обслуживания: доска сроков, наряды и Servicebericht на вашем Nextcloud</summary>
@@ -273,31 +273,31 @@ Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgł
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB lub PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# Vet vad som ska göras. Avsluta det i fält.
+# Se vilket underhåll som förfaller och avsluta besök i fältet
 
-MaintenanceCheck kör återkommande och korrigerande underhåll i den Nextcloud ni redan hostar. Samla kunder, platser och utrustning i ett enda register. Schemalägg via kalender eller mätare. Gör de besök som är i tid (due) till arbetsordrar med checklistor, foton och valfria signaturer, och ge sedan kontoret en Servicebericht-PDF.
+Hantera återkommande och korrigerande underhåll med MaintenanceCheck på den Nextcloud ni redan hostar. Bevara kunder, platser och utrustning i ett register, schemalägg efter kalender eller mätare och förvandla förfallna besök till arbetsordrar med checklistor, foton och valfria signaturer, och ge sedan kontoret en Servicebericht-PDF.
 
-**Gratis webbapp** (AGPL-3.0-or-later). Companion-appar: https://nextcloud.software-by-design.de/
+Använd webbappen gratis — ingen licensavgift (AGPL-3.0-or-later). Hitta mobil- och terminalappar på https://nextcloud.software-by-design.de/
 
-## Varför team installerar den
+## Därför installerar team den
 
-- **Se det som är försenat först**: due-board för försenat, idag, kommande 7 dagar och veckorna framåt, plus öppna jobb
-- **Avsluta jobb med bevis**: villkorliga checklistor, foton, valfri signatur; jobbkits och kompetensgrindar när ni behöver dem
-- **Planera dagen**: dispatch, dagsturer, kapacitetstips, undantagsboard och en ops KPI-översikt (CSV)
+- **Se försenat arbete först**: förfallotavla för försenat, i dag, nästa 7 dagar och veckorna framåt, plus öppna jobb
+- **Avsluta jobb med bevis**: villkorliga checklistor, foton, valfri signatur; jobbkit och kompetensgrindar när ni behöver dem
+- **Planera dagen**: dispatch, dagsturer, kapacitetstips, undantagstavla och en ops-KPI-snapshot (CSV)
 - **Håll registret snyggt**: kunder, platser, utrustning, utskrivbara QR-klistermärken
-- **Hanterar break/fix-arbete**: korrigerande inrapportering, felkoder, jobbtid i minuter, kommentarer, dokument och slutdatum för garanti
-- **Stöd återkommande inspektioner**: skyldighetspaket (inkl. DE/EN-starter), pass/fail/conditional close, Prüfnachweis-PDF
-- **Ha kontroll**: kontors- vs teknikerroller, valfri allow-lista och försenade Nextcloud-notiser
+- **Hantera break/fix-arbete**: korrigerande inrapportering, felkoder, jobbminuter, kommentarer, dokument och garantislut
+- **Stöd återkommande inspektioner**: skyldighetspaket (inklusive DE/EN-starter), godkänt/underkänt/villkorat avslut, Prüfnachweis-PDF
+- **Behåll kontrollen**: roller kontor mot tekniker, valfri tillåtelselista, försenade Nextcloud-aviseringar
 
 ## Tydliga gränser
 
-- Prüfnachweis-PDF:er är operativa bevispaket: inte juridiska certifikat. Förifyllda checklistor är mallar, inte juridisk rådgivning.
-- Kunderna här är ett fältregister. Samma namn i en annan affärsapp är inte samma post; inget slås ihop automatiskt.
-- Valfri lageravdrag efter stängning är avstängt som standard och blockerar aldrig att ett jobb blir klart.
+- Prüfnachweis-PDF:er är operativa bevispaket, inga juridiska certifikat. Förifyllda checklistor är mallar, ingen juridisk rådgivning.
+- Kunder här är ett fältregister. Samma namn i en annan affärsapp ≠ samma post; inget slås ihop av sig självt.
+- Valfri lagerminskning efter avslut är av som standard och blockerar aldrig avslutet av ett jobb.
 
-## Feedback välkomnas
+## Feedback är välkommen
 
-Vi förbättrar den här appen med verklig användning. Felrapporter, friktioner och idéer hjälper. Öppna en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
+Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnheter och idéer hjälper. Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
 
 ## Krav
 
