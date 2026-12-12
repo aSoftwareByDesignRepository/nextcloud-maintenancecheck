@@ -19,7 +19,7 @@
 	<summary lang="pt">Mantenham as visitas de manutenção em dia no vosso Nextcloud com um quadro de vencimentos, ordens de serviço e um PDF Servicebericht.</summary>
 	<summary lang="ru">Соблюдайте график обслуживания в вашем Nextcloud с доской сроков, нарядами и PDF Servicebericht.</summary>
 	<summary lang="tr">Tutun bakım ziyaretlerinizi Nextcloud'unuzda planında; vade panosu, iş emirleri ve Servicebericht PDF'iyle birlikte kullanın.</summary>
-	<summary lang="zh-hans">不再错过维保上门：到期看板、工单与 Servicebericht，尽在您的 Nextcloud</summary>
+	<summary lang="zh-hans">在您的 Nextcloud 中按期安排维保上门，并通过到期看板、工单和 Servicebericht PDF 管理工作</summary>
 	<summary lang="zh-hant">不再錯過維保上門：到期看板、工單與 Servicebericht，盡在您的 Nextcloud</summary>
 	<description><![CDATA[
 # See what maintenance is due and close visits in the field
@@ -425,31 +425,31 @@ Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pür�
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB veya PostgreSQL
 ]]></description>
 	<description lang="zh-hans"><![CDATA[
-# 知道什么到期。在现场闭环。
+# 了解哪些维保已到期，并在现场完成上门工作
 
-MaintenanceCheck 在您已有的 Nextcloud 上运行定期和纠正性维保。把客户、站点和设备放进一个台账。按日历或表计排期。把到期上门变成带检查表、照片和可选签名的工单，然后交给办公室一份 Servicebericht PDF。
+在您已托管的 Nextcloud 上使用 MaintenanceCheck 运行定期维保和纠正性维保。将客户、站点和设备保存在一个台账中，按日历或表计排期，并将到期上门转化为带检查表、照片和可选签名的工单，随后向办公室交付一份 Servicebericht PDF。
 
-**免费网页应用**（AGPL-3.0-or-later）。配套应用：https://nextcloud.software-by-design.de/
+免费使用网页应用 — 无许可证费（AGPL-3.0-or-later）。您可在 https://nextcloud.software-by-design.de/ 找到移动和终端应用。
 
 ## 团队为什么安装它
 
-- **先看逾期的工作**：逾期、今天、未来 7 天和其后几周的到期看板，加上未完成工作
-- **带证据完工**：条件式检查表、照片、可选签名；需要时有作业包和技能门槛
-- **规划一天**：派单、日巡回、容量提示、异常看板和一份运营 KPI 快照（CSV）
-- **台账保持整洁**：客户、站点、设备、可打印 QR 贴纸
-- **处理 break/fix**：纠正性受理、故障码、工时、评论、文档和保修到期
-- **支持定期检查**：义务包（含 DE/EN 起步版）、合格/不合格/有条件关闭、Prüfnachweis PDF
-- **掌控在手**：办公室与技术员角色、可选许可名单、逾期的 Nextcloud 通知
+- **优先查看逾期工作**：通过到期看板查看逾期、今天、未来 7 天和随后几周到期的任务，以及未完成的工作
+- **凭证据完成工作**：使用条件式检查表、照片和可选签名完工；需要时可使用作业包和技能门槛
+- **规划一天的工作**：进行派单和每日巡回，查看容量提示和异常看板，并生成运营 KPI 快照（CSV）
+- **保持台账整洁**：在一个台账中管理客户、站点和设备，并打印 QR 贴纸
+- **处理故障修复工作**：受理纠正性维修，记录故障代码、工时、评论、文档和保修到期日期
+- **支持定期检查**：使用义务包（含 DE/EN 起步包），按合格/不合格/有条件关闭完结检查，并生成 Prüfnachweis PDF
+- **保持控制权**：区分办公室和技术员角色，设置可选允许名单，并通过 Nextcloud 通知提醒逾期事项
 
 ## 明确边界
 
-- Prüfnachweis PDF 是运营证据包，不是法定证书。预置检查表是模板，不是法律意见。
-- 这里的客户是现场台账。其他业务应用里的同名 ≠ 同一条记录；不会自动合并。
-- 完工后的可选库存扣减默认关闭，从不阻碍完成工作。
+- Prüfnachweis PDF 是运营证据包，不是法律证书。预置检查表是模板，不是法律意见。
+- 此处的客户是现场服务台账。其他业务应用中的同名客户不等于同一条记录；系统不会自动合并。
+- 完工后可选的库存扣减默认关闭，从不阻碍完成工作。
 
 ## 欢迎反馈
 
-我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+我们通过真实使用改进此应用。错误报告、未完善之处和想法都有帮助。请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues），或致信 info@software-by-design.de。您的反馈直接影响我们接下来建设的功能。
 
 ## 环境要求
 
