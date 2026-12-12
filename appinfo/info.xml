@@ -18,7 +18,7 @@
 	<summary lang="nb">Hold vedlikeholdsbesøk i rute i deres Nextcloud med en forfallstavle, arbeidsordrer og en Servicebericht-PDF</summary>
 	<summary lang="pt">Mantenham as visitas de manutenção em dia no vosso Nextcloud com um quadro de vencimentos, ordens de serviço e um PDF Servicebericht.</summary>
 	<summary lang="ru">Хватит пропускать обслуживания: доска сроков, наряды и Servicebericht на вашем Nextcloud</summary>
-	<summary lang="tr">Bakım ziyaretlerini kaçırmayı bırakın: vade panosu, iş emirleri ve Nextcloud'unuzda Servicebericht</summary>
+	<summary lang="tr">Tutun bakım ziyaretlerinizi Nextcloud'unuzda planında; vade panosu, iş emirleri ve Servicebericht PDF'iyle birlikte kullanın.</summary>
 	<summary lang="zh-hans">不再错过维保上门：到期看板、工单与 Servicebericht，尽在您的 Nextcloud</summary>
 	<summary lang="zh-hant">不再錯過維保上門：到期看板、工單與 Servicebericht，盡在您的 Nextcloud</summary>
 	<description><![CDATA[
@@ -393,36 +393,36 @@ MaintenanceCheck ведёт регулярное и корректирующее
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB или PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# Neyin vadesi geldiğini bilin. Sahada kapatın.
+# Görün neyin bakımı geldiğini ve sahada kapatın ziyaretlerinizi
 
-MaintenanceCheck, zaten barındırdığınız Nextcloud'da yinelenen ve düzeltici bakımı yürütür. Müşterileri, sahaları ve ekipmanı tek kayıtta toplayın. Takvim veya sayaçla planlayın. Vadesi gelen ziyaretleri kontrol listeli, fotoğraflı ve isteğe bağlı imzalı iş emirlerine dönüştürün, sonra ofise bir Servicebericht PDF'i verin.
+Zaten barındırdığınız Nextcloud'da MaintenanceCheck ile yinelenen ve düzeltici bakımı çalıştırın. Müşterileri, sahaları ve ekipmanları tek kayıtta tutun, takvim veya sayaç ile planlayın ve vadesi gelen ziyaretleri denetim listeli, fotoğraflı ve isteğe bağlı imzalı iş emirlerine dönüştürün, sonra ofise bir Servicebericht PDF'i teslim edin.
 
-**Ücretsiz web uygulaması** (AGPL-3.0-or-later). Companion uygulamalar: https://nextcloud.software-by-design.de/
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Mobil ve terminal uygulamalarını https://nextcloud.software-by-design.de/ adresinde bulun.
 
 ## Ekipler neden kuruyor
 
-- **Geciken işi önce görün**: gecikmiş, bugün, önümüzdeki 7 gün ve sonraki haftalar için vade panosu, artı açık işler
-- **İşleri kanıtla bitirin**: koşullu kontrol listeleri, fotoğraflar, isteğe bağlı imza; gerektiğinde iş kitleri ve yetkinlik kapıları
-- **Günü planlayın**: sevkiyat, gün turları, kapasite ipuçları, istisna panosu ve bir operasyon KPI anlık görüntüsü (CSV)
-- **Kaydı derli toplu tutun**: müşteriler, sahalar, ekipman, yazdırılabilir QR etiketler
-- **Break/fix işini yönetin**: düzeltici giriş, arıza kodları, iş dakikaları, yorumlar, belgeler ve garanti sonu
-- **Yinelenen denetimleri destekleyin**: yükümlülük paketleri (DE/EN başlangıçları dahil), geçti/kaldı/koşullu kapanış, Prüfnachweis PDF'i
-- **Kontrol sizde**: ofis ve teknisyen rolleri, isteğe bağlı izin listesi, gecikmiş Nextcloud Bildirimleri
+- **Geciken işi önce görün**: gecikmiş, bugün, önümüzdeki 7 gün ve ilerideki haftalar için vade panosu ve açık işler
+- **İşleri kanıtla bitirin**: koşullu denetim listeleri, fotoğraflar, isteğe bağlı imza; gerektiğinde iş kitleri ve yetkinlik kapıları kullanın
+- **Günü planlayın**: yönlendirmeyi, gün turlarını, kapasite ipuçlarını, istisna panosunu ve operasyon KPI anlık görüntüsünü (CSV) kullanın
+- **Kaydı derli toplu tutun**: müşterileri, sahaları, ekipmanları ve yazdırılabilir QR etiketlerini yönetin
+- **Arıza ve düzeltme işlerini yönetin**: düzeltici girişi, arıza kodlarını, iş dakikalarını, yorumları, belgeleri ve garanti bitişini kullanın
+- **Yinelenen denetimleri destekleyin**: yükümlülük paketleri (DE/EN başlangıçları dahil), geçme/kalma/koşullu kapanış ve Prüfnachweis PDF'i kullanın
+- **Kontrol sizde kalsın**: ofis ile teknisyen rolleri, isteğe bağlı izin listesi ve gecikmiş Nextcloud Bildirimleri kullanın
 
 ## Net sınırlar
 
-- Prüfnachweis PDF'leri operasyonel kanıt paketleridir, hukuki sertifika değildir. Hazır kontrol listeleri şablondur, hukuki danışmanlık değildir.
-- Buradaki müşteriler bir saha kaydıdır. Başka bir iş uygulamasındaki aynı isim ≠ aynı kayıt; hiçbir şey kendiliğinden birleşmez.
-- Kapanıştan sonraki isteğe bağlı stok düşümü varsayılan olarak kapalıdır ve işi bitirmeyi asla engellemez.
+- Prüfnachweis PDF'leri operasyonel kanıt paketleridir, hukuki sertifika değildir. Hazır denetim listeleri şablondur, hukuki danışmanlık değildir.
+- Buradaki müşteriler bir saha kaydıdır. Başka bir iş uygulamasındaki aynı ad ≠ aynı kayıt; hiçbir şey kendiliğinden birleşmez.
+- Kapanıştan sonra isteğe bağlı stok düşümü varsayılan olarak kapalıdır ve bir işi bitirmeyi asla engellemez.
 
-## Geri bildirim bekliyoruz
+## Geri bildiriminizi bekleriz
 
-Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. Bir GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz, bundan sonra ne geliştireceğimizi doğrudan şekillendirir.
 
 ## Gereksinimler
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="zh-hans"><![CDATA[
 # 知道什么到期。在现场闭环。
 
