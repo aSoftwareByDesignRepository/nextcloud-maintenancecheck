@@ -6,8 +6,8 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>maintenancecheck</id>
 	<name>MaintenanceCheck</name>
-	<summary>Stop missing maintenance visits: due board, work orders and Servicebericht on your Nextcloud</summary>
-	<summary lang="de">Keine Wartung mehr verpassen: Fälligkeiten, Arbeitsaufträge und Servicebericht in Ihrer Nextcloud</summary>
+	<summary>Keep maintenance visits on schedule in your Nextcloud with a due board, work orders and a Servicebericht PDF</summary>
+	<summary lang="de">Verpassen Sie keine Wartung mehr: Planen Sie Fälligkeiten, Arbeitsaufträge und Serviceberichte in Ihrer Nextcloud</summary>
 	<summary lang="fr">Ne manquez plus les visites de maintenance : tableau des échéances, ordres de travail et rapport d'intervention dans votre Nextcloud</summary>
 	<summary lang="es">No vuelva a perder una visita de mantenimiento: tablero de vencimientos, órdenes de trabajo e informe de servicio en su Nextcloud</summary>
 	<summary lang="da">Glem aldrig en serviceaftale igen: forfaldentavle, arbejdsordrer og servicerapport i jeres Nextcloud</summary>
@@ -22,11 +22,11 @@
 	<summary lang="zh-hans">不再错过维保上门：到期看板、工单与 Servicebericht，尽在您的 Nextcloud</summary>
 	<summary lang="zh-hant">不再錯過維保上門：到期看板、工單與 Servicebericht，盡在您的 Nextcloud</summary>
 	<description><![CDATA[
-# Know what is due. Close it in the field.
+# See what maintenance is due and close visits in the field
 
-MaintenanceCheck runs recurring and corrective maintenance on the Nextcloud you already host. Put customers, sites and equipment in one register. Schedule by calendar or meter. Turn due visits into work orders with checklists, photos and optional signatures, then hand the office a Servicebericht PDF.
+Run recurring and corrective maintenance with MaintenanceCheck on the Nextcloud you already host. Keep customers, sites and equipment in one register, schedule by calendar or meter, and turn due visits into work orders with checklists, photos and optional signatures, then hand the office a Servicebericht PDF.
 
-**Free web app** (AGPL-3.0-or-later). Companion apps: https://nextcloud.software-by-design.de/
+Use the web app free of charge — no licence fee (AGPL-3.0-or-later). Find mobile/terminal apps at https://nextcloud.software-by-design.de/
 
 ## Why teams install it
 
@@ -50,14 +50,13 @@ We improve this app with real-world use. Bug reports, rough edges, and ideas hel
 
 ## Requirements
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB or PostgreSQL
-	]]></description>
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB or PostgreSQL]]></description>
 	<description lang="de"><![CDATA[
-# Sehen, was fällig ist. Im Einsatz abschließen.
+# Sehen Sie, was fällig ist, und schließen Sie Aufträge vor Ort ab.
 
-MaintenanceCheck steuert wiederkehrende und korrigierende Wartung in der Nextcloud, die Sie schon betreiben. Kunden, Standorte und Anlagen in einem Register. Termine nach Kalender oder Zähler. Aus Fälligkeiten werden Arbeitsaufträge mit Checklisten, Fotos und optionaler Unterschrift, danach ein Servicebericht-PDF fürs Büro.
+MaintenanceCheck steuert wiederkehrende und korrigierende Wartung in der Nextcloud, die Sie bereits betreiben. Kunden, Standorte und Anlagen in einem Register. Termine nach Kalender oder Zähler. Aus Fälligkeiten werden Arbeitsaufträge mit Checklisten, Fotos und optionaler Unterschrift, danach einen Servicebericht als PDF für Ihr Büro.
 
-**Kostenlose Web-App** (AGPL-3.0-or-later). Companion-Apps: https://nextcloud.software-by-design.de/
+**Kostenlose Web-App** (AGPL-3.0-or-later). Ergänzende Mobile- und Terminal-Apps finden Sie unter https://nextcloud.software-by-design.de/
 
 ## Warum Teams es einsetzen
 
