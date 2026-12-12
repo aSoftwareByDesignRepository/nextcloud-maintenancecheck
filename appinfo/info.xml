@@ -16,6 +16,11 @@
 	<summary lang="pl">Koniec z pominiętymi przeglądami: tablica terminów, zlecenia i raport serwisowy w Państwa Nextcloud</summary>
 	<summary lang="sv">Missa aldrig ett underhållsbesök igen: förfallotavla, arbetsorder och servicerapport i er Nextcloud</summary>
 	<summary lang="nb">Aldri glipp av et vedlikeholdsbesøk igjen: forfallstavle, arbeidsordrer og servicerapport i Nextcloud-en deres</summary>
+	<summary lang="pt">Pare de falhar visitas de manutenção: quadro de vencimentos, ordens de serviço e Servicebericht no seu Nextcloud</summary>
+	<summary lang="ru">Хватит пропускать обслуживания: доска сроков, наряды и Servicebericht на вашем Nextcloud</summary>
+	<summary lang="tr">Bakım ziyaretlerini kaçırmayı bırakın: vade panosu, iş emirleri ve Nextcloud'unuzda Servicebericht</summary>
+	<summary lang="zh-hans">不再错过维保上门：到期看板、工单与 Servicebericht，尽在您的 Nextcloud</summary>
+	<summary lang="zh-hant">不再錯過維保上門：到期看板、工單與 Servicebericht，盡在您的 Nextcloud</summary>
 	<description><![CDATA[
 # Know what is due. Close it in the field.
 
@@ -337,6 +342,161 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 ## Krav
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB eller PostgreSQL
+	]]></description>
+	<description lang="pt"><![CDATA[
+# Saiba o que vence. Feche no campo.
+
+O MaintenanceCheck corre manutenção recorrente e corretiva no Nextcloud que já aloja. Ponha clientes, locais e equipamento num registo. Agende por calendário ou contador. Transforme visitas vencidas em ordens de serviço com checklists, fotos e assinaturas opcionais, depois entregue ao escritório um Servicebericht em PDF.
+
+**App web gratuita** (AGPL-3.0-or-later). Apps companion: https://nextcloud.software-by-design.de/
+
+## Porque as equipas a instalam
+
+- **Veja primeiro o trabalho em atraso**: quadro de vencimentos para atrasado, hoje, próximos 7 dias e as semanas seguintes, mais trabalhos abertos
+- **Feche trabalhos com evidência**: checklists condicionais, fotos, assinatura opcional; kits de trabalho e portas de competência quando precisar
+- **Planeie o dia**: despacho, tours diárias, dicas de capacidade, quadro de exceções e um snapshot KPI de operações (CSV)
+- **Mantenha o registo limpo**: clientes, locais, equipamento, autocolantes QR imprimíveis
+- **Trabalho break/fix**: entrada corretiva, códigos de falha, minutos de trabalho, comentários, docs e fim de garantia
+- **Inspeções recorrentes**: pacotes de obrigações (incl. iniciais DE/EN), fecho aprovado/reprovado/condicional, PDF Prüfnachweis
+- **Controlo**: papéis escritório vs técnico, lista de permissão opcional, notificações Nextcloud de atraso
+
+## Limites claros
+
+- Os PDFs Prüfnachweis são pacotes de evidência operacional, não certificados legais. As checklists semeadas são modelos, não aconselhamento jurídico.
+- Os clientes aqui são um registo de campo. O mesmo nome noutra app de negócio ≠ o mesmo registo; nada funde sozinho.
+- A saída de stock opcional após o fecho fica desligada por omissão e nunca bloqueia terminar um trabalho.
+
+## O vosso feedback é bem-vindo
+
+Melhoramos esta app com o uso real. Relatórios de bugs, arestas e ideias ajudam. Abram um issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
+
+## Requisitos
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB ou PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# Знайте, что наступает. Закрывайте в поле.
+
+MaintenanceCheck ведёт регулярное и корректирующее обслуживание на Nextcloud, который вы уже хостите. Сведите клиентов, объекты и оборудование в один реестр. Планируйте по календарю или счётчику. Превращайте пришедшие сроки в наряды с чек-листами, фото и опциональными подписями, затем отдавайте офису PDF-Servicebericht.
+
+**Бесплатное веб-приложение** (AGPL-3.0-or-later). Компаньоны: https://nextcloud.software-by-design.de/
+
+## Почему команды её ставят
+
+- **Просроченная работа первая**: доска сроков для просрочено, сегодня, ближайшие 7 дней и недели вперёд, плюс открытые работы
+- **Закрывайте работы с доказательствами**: условные чек-листы, фото, опциональная подпись; наборы работ и ворота квалификаций когда нужно
+- **Планируйте день**: диспетчеризация, дневные маршруты, подсказки по ёмкости, доска исключений и снимок операционных KPI (CSV)
+- **Держите реестр в чистоте**: клиенты, объекты, оборудование, печатные QR-наклейки
+- **Break/fix работа**: корректирующий приём, коды отказов, минуты работы, комментарии, документы и конец гарантии
+- **Регулярные осмотры**: пакеты обязательств (вкл. стартовые DE/EN), закрытие пройден/не пройден/условно, PDF Prüfnachweis
+- **Держите контроль**: роли офис / техник, опциональный список допуска, уведомления Nextcloud о просрочках
+
+## Чёткие границы
+
+- PDF Prüfnachweis: операционные доказательные пакеты, не юридические сертификаты. Встроенные чек-листы: шаблоны, не юридическая консультация.
+- Клиенты здесь: полевой реестр. То же имя в другой бизнес-аппе ≠ та же запись; ничего не сливается само.
+- Опциональное списание запасов после закрытия по умолчанию выключено и никогда не блокирует завершение работы.
+
+## Обратная связь приветствуется
+
+Мы улучшаем это приложение по реальному использованию. Отчёты об ошибках, шероховатости и идеи помогают. Откройте issue на GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) или напишите на info@software-by-design.de. Ваши отзывы напрямую определяют, что мы строим дальше.
+
+## Требования
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB или PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# Neyin vadesi geldiğini bilin. Sahada kapatın.
+
+MaintenanceCheck, zaten barındırdığınız Nextcloud'da yinelenen ve düzeltici bakımı yürütür. Müşterileri, sahaları ve ekipmanı tek kayıtta toplayın. Takvim veya sayaçla planlayın. Vadesi gelen ziyaretleri kontrol listeli, fotoğraflı ve isteğe bağlı imzalı iş emirlerine dönüştürün, sonra ofise bir Servicebericht PDF'i verin.
+
+**Ücretsiz web uygulaması** (AGPL-3.0-or-later). Companion uygulamalar: https://nextcloud.software-by-design.de/
+
+## Ekipler neden kuruyor
+
+- **Geciken işi önce görün**: gecikmiş, bugün, önümüzdeki 7 gün ve sonraki haftalar için vade panosu, artı açık işler
+- **İşleri kanıtla bitirin**: koşullu kontrol listeleri, fotoğraflar, isteğe bağlı imza; gerektiğinde iş kitleri ve yetkinlik kapıları
+- **Günü planlayın**: sevkiyat, gün turları, kapasite ipuçları, istisna panosu ve bir operasyon KPI anlık görüntüsü (CSV)
+- **Kaydı derli toplu tutun**: müşteriler, sahalar, ekipman, yazdırılabilir QR etiketler
+- **Break/fix işini yönetin**: düzeltici giriş, arıza kodları, iş dakikaları, yorumlar, belgeler ve garanti sonu
+- **Yinelenen denetimleri destekleyin**: yükümlülük paketleri (DE/EN başlangıçları dahil), geçti/kaldı/koşullu kapanış, Prüfnachweis PDF'i
+- **Kontrol sizde**: ofis ve teknisyen rolleri, isteğe bağlı izin listesi, gecikmiş Nextcloud Bildirimleri
+
+## Net sınırlar
+
+- Prüfnachweis PDF'leri operasyonel kanıt paketleridir, hukuki sertifika değildir. Hazır kontrol listeleri şablondur, hukuki danışmanlık değildir.
+- Buradaki müşteriler bir saha kaydıdır. Başka bir iş uygulamasındaki aynı isim ≠ aynı kayıt; hiçbir şey kendiliğinden birleşmez.
+- Kapanıştan sonraki isteğe bağlı stok düşümü varsayılan olarak kapalıdır ve işi bitirmeyi asla engellemez.
+
+## Geri bildirim bekliyoruz
+
+Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+
+## Gereksinimler
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB veya PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# 知道什么到期。在现场闭环。
+
+MaintenanceCheck 在您已有的 Nextcloud 上运行定期和纠正性维保。把客户、站点和设备放进一个台账。按日历或表计排期。把到期上门变成带检查表、照片和可选签名的工单，然后交给办公室一份 Servicebericht PDF。
+
+**免费网页应用**（AGPL-3.0-or-later）。配套应用：https://nextcloud.software-by-design.de/
+
+## 团队为什么安装它
+
+- **先看逾期的工作**：逾期、今天、未来 7 天和其后几周的到期看板，加上未完成工作
+- **带证据完工**：条件式检查表、照片、可选签名；需要时有作业包和技能门槛
+- **规划一天**：派单、日巡回、容量提示、异常看板和一份运营 KPI 快照（CSV）
+- **台账保持整洁**：客户、站点、设备、可打印 QR 贴纸
+- **处理 break/fix**：纠正性受理、故障码、工时、评论、文档和保修到期
+- **支持定期检查**：义务包（含 DE/EN 起步版）、合格/不合格/有条件关闭、Prüfnachweis PDF
+- **掌控在手**：办公室与技术员角色、可选许可名单、逾期的 Nextcloud 通知
+
+## 明确边界
+
+- Prüfnachweis PDF 是运营证据包，不是法定证书。预置检查表是模板，不是法律意见。
+- 这里的客户是现场台账。其他业务应用里的同名 ≠ 同一条记录；不会自动合并。
+- 完工后的可选库存扣减默认关闭，从不阻碍完成工作。
+
+## 欢迎反馈
+
+我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+
+## 环境要求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# 知道什麼到期。在現場閉環。
+
+MaintenanceCheck 在您已有的 Nextcloud 上運行定期和糾正性維保。把客戶、站點和設備放進一個台帳。按行事曆或表計排期。把到期上門變成帶檢查表、照片和可選簽名的工單，然後交給辦公室一份 Servicebericht PDF。
+
+**免費網頁應用**（AGPL-3.0-or-later）。配套應用：https://nextcloud.software-by-design.de/
+
+## 團隊為什麼安裝它
+
+- **先看逾期的工作**：逾期、今天、未來 7 天和其後幾週的到期看板，加上未完成工作
+- ****帶證據完工**：條件式檢查表、照片、可選簽名；需要時有作業包和技能門檻
+- **規劃一天**：派單、日巡迴、容量提示、異常看板和一份營運 KPI 快照（CSV）
+- **台帳保持整潔**：客戶、站點、設備、可列印 QR 貼紙
+- **處理 break/fix**：糾正性受理、故障碼、工時、評論、文件和保固到期
+- **支援定期檢查**：義務包（含 DE/EN 起步版）、合格/不合格/有條件關閉、Prüfnachweis PDF
+- **掌控在手**：辦公室與技術員角色、可選許可名單、逾期的 Nextcloud 通知
+
+## 明確邊界
+
+- Prüfnachweis PDF 是營運證據包，不是法定證書。預置檢查表是範本，不是法律意見。
+- 這裡的客戶是現場台帳。其他業務應用裡的同名 ≠ 同一條記錄；不會自動合併。
+- 完工後的可選庫存扣減預設關閉，從不阻礙完成工作。
+
+## 歡迎回饋
+
+我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+
+## 環境需求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB 或 PostgreSQL
 	]]></description>
 
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/01.png</screenshot>
