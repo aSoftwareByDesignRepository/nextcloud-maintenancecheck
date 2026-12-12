@@ -8,7 +8,7 @@
 	<name>MaintenanceCheck</name>
 	<summary>Keep maintenance visits on schedule in your Nextcloud with a due board, work orders and a Servicebericht PDF</summary>
 	<summary lang="de">Verpassen Sie keine Wartung mehr: Planen Sie Fälligkeiten, Arbeitsaufträge und Serviceberichte in Ihrer Nextcloud</summary>
-	<summary lang="fr">Ne manquez plus les visites de maintenance : tableau des échéances, ordres de travail et rapport d'intervention dans votre Nextcloud</summary>
+	<summary lang="fr">Gardez les visites de maintenance dans les délais dans votre Nextcloud avec un tableau des échéances, des ordres de travail et un PDF Servicebericht</summary>
 	<summary lang="es">No vuelva a perder una visita de mantenimiento: tablero de vencimientos, órdenes de trabajo e informe de servicio en su Nextcloud</summary>
 	<summary lang="da">Glem aldrig en serviceaftale igen: forfaldentavle, arbejdsordrer og servicerapport i jeres Nextcloud</summary>
 	<summary lang="nl">Mis nooit meer een onderhoudsbeurt: vervalbord, werkorders en servicerapport in uw Nextcloud</summary>
@@ -83,33 +83,33 @@ Wir verbessern diese App mit Rückmeldungen aus der Praxis. Fehlerberichte, Stol
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB oder PostgreSQL
 	]]></description>
 	<description lang="fr"><![CDATA[
-# Savoir ce qui est dû. Terminer sur le terrain.
+# Voyez ce qui est dû en maintenance et clôturez les visites sur le terrain.
 
-MaintenanceCheck exécute la maintenance récurrente et corrective sur la Nextcloud que vous hébergez déjà. Réunissez les clients, sites et équipements dans un seul registre. Planifiez par calendrier ou compteur. Transformez les visites à venir en ordres de travail avec checklists, photos et signatures optionnelles. Puis remettez au bureau un PDF de Servicebericht.
+Exploitez la maintenance préventive et corrective avec MaintenanceCheck sur la Nextcloud que vous hébergez déjà. Gardez clients, sites et équipements dans un seul registre, planifiez par calendrier ou compteur, et transformez les visites échues en ordres de travail avec listes de contrôle, photos et signatures optionnelles, puis remettez au bureau un PDF Servicebericht.
 
-**Application web gratuite** (AGPL-3.0-or-later). Applications associées : https://nextcloud.software-by-design.de/
+Utilisez l’application web gratuitement — sans frais de licence (AGPL-3.0-or-later). Retrouvez les applications mobiles/terminal sur https://nextcloud.software-by-design.de/
 
 ## Pourquoi les équipes l’installent
 
-- **Voir d’abord le travail en retard**: tableau des échéances (en retard, aujourd’hui, dans les 7 prochains jours et les semaines à venir), plus les tâches ouvertes
-- **Terminer avec des preuves**: checklists conditionnelles, photos, signature optionnelle ; kits de tâches et validations de compétences lorsque vous en avez besoin
-- **Planifier la journée**: dispatch, tournées, suggestions de capacité, tableau des exceptions et un instantané d’indicateur KPI ops (CSV)
-- **Garder le registre propre**: clients, sites, équipements, autocollants QR imprimables
-- **Gérer le « break/fix »**: réception corrective, codes d’incident, minutes de tâche, commentaires, documents et fin de garantie
-- **Soutenir les inspections récurrentes**: packs d’obligations (incl. modèles DE/EN), clôture réussite/échec/conditionnelle, PDF Prüfnachweis
-- **Rester maître**: rôles bureau vs technicien, liste d’autorisation optionnelle, notifications Nextcloud en retard
+- **Voyez d’abord le travail en retard** : tableau des échéances pour en retard, aujourd’hui, les 7 prochains jours et les semaines à venir, plus les tâches ouvertes
+- **Terminez les tâches avec des preuves** : listes de contrôle conditionnelles, photos, signature optionnelle ; kits de tâche et contrôles de compétences lorsque vous en avez besoin
+- **Planifiez la journée** : répartition, tournées journalières, indications de capacité, tableau des exceptions et instantané d’indicateurs ops (CSV)
+- **Gardez le registre propre** : clients, sites, équipements, autocollants QR imprimables
+- **Traitez les interventions correctives** : réception corrective, codes de panne, minutes de tâche, commentaires, documents et fin de garantie
+- **Soutenez les inspections récurrentes** : packs d’obligations (modèles de démarrage DE/EN inclus), clôture réussite/échec/conditionnelle, PDF Prüfnachweis
+- **Restez maître** : rôles bureau et technicien, liste d’autorisation optionnelle, notifications Nextcloud pour les échéances dépassées
 
 ## Limites claires
 
-- Les PDF Prüfnachweis sont des packs de preuves opérationnelles. Pas des certificats légaux. Les checklists préremplies sont des modèles, pas un conseil juridique.
-- Les clients constituent ici un registre terrain. Le même nom dans une autre application métier ≠ le même enregistrement ; rien ne se fusionne automatiquement.
-- La déduction optionnelle de stock après clôture reste désactivée par défaut et n’empêche jamais de terminer une tâche.
+- Les PDF Prüfnachweis sont des packs de preuves opérationnelles, pas des certificats légaux. Les listes de contrôle préremplies sont des modèles, pas un conseil juridique.
+- Les clients ici sont un registre de terrain. Un même nom dans une autre application métier ≠ le même enregistrement ; rien ne se fusionne tout seul.
+- La déduction de stock optionnelle après clôture reste désactivée par défaut et n’empêche jamais de terminer une tâche.
 
-## Retours bienvenus
+## Vos retours sont les bienvenus
 
-Nous améliorons cette app grâce à votre usage réel. Bugs, frottements et idées aident. Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) ou écrivez à info@software-by-design.de. Vos retours façonnent directement la suite.
+Nous améliorons cette application grâce à l’usage réel. Les rapports de bugs, les aspérités et les idées aident. Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) ou écrivez à info@software-by-design.de. Vos retours façonnent directement la suite.
 
-## Exigences
+## Prérequis
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB ou PostgreSQL
 	]]></description>
