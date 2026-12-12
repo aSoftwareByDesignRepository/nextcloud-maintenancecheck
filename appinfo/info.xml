@@ -13,7 +13,7 @@
 	<summary lang="da">Glem aldrig en serviceaftale igen: forfaldentavle, arbejdsordrer og servicerapport i jeres Nextcloud</summary>
 	<summary lang="nl">Houd onderhoudsbezoeken op schema in uw Nextcloud, met een vervalbord, werkorders en een Servicebericht-PDF</summary>
 	<summary lang="it">Tenga in programma le visite di manutenzione nella Sua Nextcloud con quadro delle scadenze, ordini di lavoro e un PDF Servicebericht.</summary>
-	<summary lang="pl">Koniec z pominiętymi przeglądami: tablica terminów, zlecenia i raport serwisowy w Państwa Nextcloud</summary>
+	<summary lang="pl">Proszę utrzymywać wizyty konserwacyjne zgodnie z harmonogramem w Państwa Nextcloud dzięki tablicy terminów, zleceniom roboczym i PDF Servicebericht.</summary>
 	<summary lang="sv">Missa aldrig ett underhållsbesök igen: förfallotavla, arbetsorder och servicerapport i er Nextcloud</summary>
 	<summary lang="nb">Aldri glipp av et vedlikeholdsbesøk igjen: forfallstavle, arbeidsordrer og servicerapport i Nextcloud-en deres</summary>
 	<summary lang="pt">Pare de falhar visitas de manutenção: quadro de vencimentos, ordens de serviço e Servicebericht no seu Nextcloud</summary>
@@ -242,31 +242,31 @@ Miglioriamo questa app con l’uso reale. Segnalazioni di bug, punti deboli e id
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB o PostgreSQL
 	]]></description>
 	<description lang="pl"><![CDATA[
-# Wiedz, co jest w terminie. Zakończ to w terenie.
+# Widzenie tego, co jest należne w konserwacji, i zamykanie wizyt w terenie
 
-MaintenanceCheck realizuje cykliczne i korygujące prace konserwacyjne na Nextcloud, którą już Państwo hostują. Wprowadźcie klientów, lokalizacje i wyposażenie do jednego rejestru. Planujcie według kalendarza albo licznika. Zamieniajcie wizyty, które są „due”, na zlecenia robocze z checklistami, zdjęciami i opcjonalnymi podpisami. A następnie przekażcie biuru PDF Servicebericht.
+Proszę prowadzić konserwację cykliczną i korygującą za pomocą MaintenanceCheck w Nextcloud, którą Państwo już hostują. Proszę przechowywać klientów, lokalizacje i wyposażenie w jednym rejestrze, planować według kalendarza lub licznika oraz przekształcać należne wizyty w zlecenia robocze z listami kontrolnymi, zdjęciami i opcjonalnymi podpisami, a następnie proszę przekazać biuru PDF Servicebericht.
 
-**Darmowa aplikacja webowa** (AGPL-3.0-or-later). Aplikacje towarzyszące: https://nextcloud.software-by-design.de/
+Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later). Aplikacje mobilne i terminalowe można znaleźć pod adresem https://nextcloud.software-by-design.de/
 
-## Dlaczego zespoły ją instalują
+## Dlaczego zespoły instalują tę aplikację
 
-- **Najpierw zobacz zaległe prace**: tablica „due” dla zaległych, dzisiaj, najbliższych 7 dni i kolejnych tygodni, plus otwarte zadania
-- **Kończ z dowodami**: warunkowe checklisty, zdjęcia, opcjonalny podpis; zestawy zadań i bramki kompetencji, gdy są potrzebne
-- **Planuj dzień**: dyspozycja, wyjazdy dzienne, wskazówki dot. dostępnej przepustowości, tablica wyjątków i migawka KPI operacyjnych (CSV)
-- **Utrzymuj rejestr w porządku**: klienci, lokalizacje, sprzęt, drukowalne naklejki QR
-- **Obsługuj prace typu break/fix**: przyjęcia korygujące, kody awarii, minuty zadania, komentarze, dokumenty i koniec gwarancji
-- **Wspieraj cykliczne inspekcje**: pakiety obowiązków (w tym startowe DE/EN), zamykanie z wynikiem i/lub warunkowe, PDF Prüfnachweis
-- **Miej kontrolę**: role biuro vs technik, opcjonalna allow-lista oraz powiadomienia Nextcloud dla przeterminowanych
+- **Najpierw zaległe prace**: tablica należnych dla zaległych, dzisiejszych, najbliższych 7 dni i kolejnych tygodni, wraz z otwartymi zadaniami
+- **Kończenie zadań z dowodami**: warunkowe listy kontrolne, zdjęcia, opcjonalny podpis; zestawy zadań i bramki umiejętności, gdy są potrzebne
+- **Planowanie dnia**: dyspozycja, trasy dzienne, wskazówki dotyczące przepustowości, tablica wyjątków i migawka KPI operacyjnych (CSV)
+- **Utrzymywanie rejestru w porządku**: klienci, lokalizacje, wyposażenie, drukowalne naklejki QR
+- **Obsługa prac awaryjnych / naprawczych**: przyjmowanie zgłoszeń korygujących, kody awarii, minuty zadania, komentarze, dokumenty i koniec gwarancji
+- **Wspieranie cyklicznych inspekcji**: pakiety obowiązków (w tym pakiety startowe DE/EN), zamknięcie z wynikiem pozytywnym/negatywnym/warunkowym, PDF Prüfnachweis
+- **Zachowanie kontroli**: role biura i technika, opcjonalna lista dopuszczonych użytkowników, powiadomienia Nextcloud o przeterminowaniach
 
 ## Jasne ograniczenia
 
-- PDF-y Prüfnachweis to operacyjne pakiety dowodowe: nie certyfikaty prawne. Wstępnie zasiane checklisty są szablonami, nie poradą prawną.
-- Tutaj klienci to rejestr terenowy. Ten sam opis w innej aplikacji biznesowej ≠ ten sam rekord; nic nie scala się samo.
+- PDF-y Prüfnachweis są operacyjnymi pakietami dowodowymi, nie certyfikatami prawnymi. Wstępnie uzupełnione listy kontrolne są szablonami, nie poradą prawną.
+- Klienci tutaj są rejestrem terenowym. Ta sama nazwa w innej aplikacji biznesowej ≠ ten sam rekord; nic nie scala się samoistnie.
 - Opcjonalne potrącenie zapasu po zamknięciu pozostaje domyślnie wyłączone i nigdy nie blokuje zakończenia zadania.
 
-## Feedback mile widziany
+## Zapraszamy do przesyłania opinii
 
-Ulepszamy tę aplikację dzięki realnemu użyciu. Zgłoszenia błędów, tarcia i pomysły pomagają. Otwórz GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) lub napisz na info@software-by-design.de. Wasza opinia bezpośrednio kształtuje to, co budujemy dalej.
+Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgłoszenia błędów, niedogodności i pomysły. Proszę otworzyć GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) lub napisać na adres info@software-by-design.de. Państwa opinie bezpośrednio kształtują to, co zbudujemy dalej.
 
 ## Wymagania
 
