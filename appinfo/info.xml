@@ -8,6 +8,14 @@
 	<name>MaintenanceCheck</name>
 	<summary>Stop missing maintenance visits: due board, work orders and Servicebericht on your Nextcloud</summary>
 	<summary lang="de">Keine Wartung mehr verpassen: Fälligkeiten, Arbeitsaufträge und Servicebericht in Ihrer Nextcloud</summary>
+	<summary lang="fr">Ne manquez plus les visites de maintenance : tableau des échéances, ordres de travail et rapport d'intervention dans votre Nextcloud</summary>
+	<summary lang="es">No vuelva a perder una visita de mantenimiento: tablero de vencimientos, órdenes de trabajo e informe de servicio en su Nextcloud</summary>
+	<summary lang="da">Glem aldrig en serviceaftale igen: forfaldentavle, arbejdsordrer og servicerapport i jeres Nextcloud</summary>
+	<summary lang="nl">Mis nooit meer een onderhoudsbeurt: vervalbord, werkorders en servicerapport in uw Nextcloud</summary>
+	<summary lang="it">Niente più visite di manutenzione saltate: scadenzario, ordini di lavoro e rapporto d'intervento nel vostro Nextcloud</summary>
+	<summary lang="pl">Koniec z pominiętymi przeglądami: tablica terminów, zlecenia i raport serwisowy w Państwa Nextcloud</summary>
+	<summary lang="sv">Missa aldrig ett underhållsbesök igen: förfallotavla, arbetsorder och servicerapport i er Nextcloud</summary>
+	<summary lang="nb">Aldri glipp av et vedlikeholdsbesøk igjen: forfallstavle, arbeidsordrer og servicerapport i Nextcloud-en deres</summary>
 	<description><![CDATA[
 # Know what is due. Close it in the field.
 
