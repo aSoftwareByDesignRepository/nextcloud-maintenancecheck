@@ -9,7 +9,7 @@
 	<summary>Keep maintenance visits on schedule in your Nextcloud with a due board, work orders and a Servicebericht PDF</summary>
 	<summary lang="de">Verpassen Sie keine Wartung mehr: Planen Sie Fälligkeiten, Arbeitsaufträge und Serviceberichte in Ihrer Nextcloud</summary>
 	<summary lang="fr">Gardez les visites de maintenance dans les délais dans votre Nextcloud avec un tableau des échéances, des ordres de travail et un PDF Servicebericht</summary>
-	<summary lang="es">No vuelva a perder una visita de mantenimiento: tablero de vencimientos, órdenes de trabajo e informe de servicio en su Nextcloud</summary>
+	<summary lang="es">Mantenga las visitas de mantenimiento al día en su Nextcloud con un tablero de vencimientos, órdenes de trabajo y un PDF de Servicebericht.</summary>
 	<summary lang="da">Glem aldrig en serviceaftale igen: forfaldentavle, arbejdsordrer og servicerapport i jeres Nextcloud</summary>
 	<summary lang="nl">Mis nooit meer een onderhoudsbeurt: vervalbord, werkorders en servicerapport in uw Nextcloud</summary>
 	<summary lang="it">Niente più visite di manutenzione saltate: scadenzario, ordini di lavoro e rapporto d'intervento nel vostro Nextcloud</summary>
@@ -114,31 +114,31 @@ Nous améliorons cette application grâce à l’usage réel. Les rapports de bu
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB ou PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
-# Sepa qué está pendiente. Cierre el asunto en el lugar.
+# Vea qué mantenimiento vence y cierre visitas en el campo
 
-MaintenanceCheck ejecuta el mantenimiento recurrente y correctivo en la Nextcloud que ya tiene. Ponga a los clientes, sedes y equipos en un único registro. Planifique por calendario o por contador. Convierta las visitas vencidas en órdenes de trabajo con checklists, fotos y firmas opcionales, y luego entréguele a la oficina un PDF de Servicebericht.
+Gestione el mantenimiento recurrente y correctivo con MaintenanceCheck en la Nextcloud que ya utiliza. Conserve clientes, sedes y equipos en un único registro, planifique por calendario o por contador y convierta las visitas vencidas en órdenes de trabajo con listas de comprobación, fotos y firmas opcionales, y entregue después a la oficina un PDF de Servicebericht.
 
-**Aplicación web gratuita** (AGPL-3.0-or-later). Aplicaciones asociadas: https://nextcloud.software-by-design.de/
+Utilice la aplicación web sin coste — sin canon de licencia (AGPL-3.0-or-later). Encuentre las aplicaciones móviles y de terminal en https://nextcloud.software-by-design.de/
 
-## Por qué las equipos la instalan
+## Por qué los equipos lo instalan
 
-- **Vea primero lo atrasado**: tablero de vencimientos para atrasado, hoy, los próximos 7 días y las semanas siguientes, además de los trabajos abiertos
-- **Termine con evidencias**: checklists condicionales, fotos, firma opcional; kits de tareas y verificaciones de habilidades cuando las necesite
-- **Planifique el día**: despacho, recorridos del día, pistas de capacidad, tablero de excepciones y una instantánea de KPI de operaciones (CSV)
-- **Mantenga el registro ordenado**: clientes, sedes, equipos, pegatinas QR imprimibles
-- **Gestione el trabajo correctivo «break/fix»**: alta correctiva, códigos de fallo, minutos de tarea, comentarios, documentos y fin de la garantía
-- **Apoye las inspecciones recurrentes**: paquetes de obligaciones (incl. iniciadores DE/EN), cierre según aprobado/no aprobado/condicional, PDF Prüfnachweis
-- **Mantenga el control**: roles de oficina vs. técnico, lista de permitidos opcional, notificaciones Nextcloud de atrasos
+- **Vea primero el trabajo vencido**: tablero de vencimientos para vencidos, hoy, próximos 7 días y semanas siguientes, además de trabajos abiertos
+- **Termine trabajos con evidencia**: listas de comprobación condicionales, fotos, firma opcional; kits de trabajo y requisitos de habilidades cuando los necesite
+- **Planifique el día**: despacho, rutas diarias, indicaciones de capacidad, tablero de excepciones e instantánea KPI de operaciones (CSV)
+- **Mantenga ordenado el registro**: clientes, sedes, equipos, pegatinas QR imprimibles
+- **Gestione el trabajo correctivo**: admisión correctiva, códigos de fallo, minutos de trabajo, comentarios, documentos y fin de garantía
+- **Apoye inspecciones recurrentes**: paquetes de obligaciones (incluidos iniciadores DE/EN), cierre aprobado/no aprobado/condicional, PDF Prüfnachweis
+- **Mantenga el control**: roles de oficina frente a técnico, lista de autorización opcional, notificaciones de Nextcloud por vencimientos
 
 ## Límites claros
 
-- Los PDF Prüfnachweis son paquetes de evidencia operativa: no certificados legales. Las checklists preconfiguradas son plantillas, no asesoramiento legal.
-- Los clientes aquí son un registro de campo. El mismo nombre en otra aplicación de negocio ≠ el mismo registro; no se fusiona nada por sí solo.
-- La deducción opcional de stock tras el cierre se mantiene desactivada por defecto y nunca impide terminar una tarea.
+- Los PDF Prüfnachweis son paquetes de evidencia operativa, no certificados legales. Las listas de comprobación precargadas son plantillas, no asesoramiento legal.
+- Los clientes aquí son un registro de campo. El mismo nombre en otra aplicación de negocio ≠ el mismo registro; nada se fusiona por sí solo.
+- La deducción opcional de existencias tras el cierre permanece desactivada por defecto y nunca impide terminar un trabajo.
 
-## Comentarios bienvenidos
+## Sus comentarios son bienvenidos
 
-Mejoramos esta app con el uso real. Informes de errores, fricciones e ideas ayudan. Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) o escriba a info@software-by-design.de. Su feedback da forma directa a lo que construimos después.
+Mejoramos esta aplicación con el uso real. Los informes de errores, las asperezas y las ideas ayudan. Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) o escriba a info@software-by-design.de. Sus comentarios determinan directamente lo que construimos a continuación.
 
 ## Requisitos
 
