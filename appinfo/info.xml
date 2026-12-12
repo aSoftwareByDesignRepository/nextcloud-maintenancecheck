@@ -11,7 +11,7 @@
 	<summary lang="fr">Gardez les visites de maintenance dans les délais dans votre Nextcloud avec un tableau des échéances, des ordres de travail et un PDF Servicebericht</summary>
 	<summary lang="es">Mantenga las visitas de mantenimiento al día en su Nextcloud con un tablero de vencimientos, órdenes de trabajo y un PDF de Servicebericht.</summary>
 	<summary lang="da">Glem aldrig en serviceaftale igen: forfaldentavle, arbejdsordrer og servicerapport i jeres Nextcloud</summary>
-	<summary lang="nl">Mis nooit meer een onderhoudsbeurt: vervalbord, werkorders en servicerapport in uw Nextcloud</summary>
+	<summary lang="nl">Houd onderhoudsbezoeken op schema in uw Nextcloud, met een vervalbord, werkorders en een Servicebericht-PDF</summary>
 	<summary lang="it">Niente più visite di manutenzione saltate: scadenzario, ordini di lavoro e rapporto d'intervento nel vostro Nextcloud</summary>
 	<summary lang="pl">Koniec z pominiętymi przeglądami: tablica terminów, zlecenia i raport serwisowy w Państwa Nextcloud</summary>
 	<summary lang="sv">Missa aldrig ett underhållsbesök igen: förfallotavla, arbetsorder och servicerapport i er Nextcloud</summary>
@@ -180,35 +180,31 @@ Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer h
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB eller PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# Weet wat er op je lijst staat. Sluit het af in het veld.
+# Zie welk onderhoud er vervalt en rond bezoeken in het veld af
 
-MaintenanceCheck verzorgt zowel terugkerend als correctief onderhoud op de Nextcloud die u al beheert. Zet klanten, locaties en apparatuur in één register. Plan op basis van kalender of meter. Zet geplande bezoeken om in werkorders met checklists, foto’s en optionele handtekeningen, en geef vervolgens het kantoor een Servicebericht-PDF.
+Beheer terugkerend en correctief onderhoud met MaintenanceCheck op de Nextcloud die u al beheert. Bewaar klanten, locaties en apparatuur in één register, plan op kalender of meterstand en verander vervallen bezoeken in werkorders met checklists, foto’s en optionele handtekeningen, en geef het kantoor daarna een Servicebericht-PDF.
 
-**Gratis webapp** (AGPL-3.0-or-later). Companion-apps: https://nextcloud.software-by-design.de/
+Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later). Vind mobiele en terminal-apps op https://nextcloud.software-by-design.de/
 
-## Waarom teams het installeren
+## Waarom teams de app installeren
 
-- **Zie werk dat te laat is als eerste**: due-board voor te laat, vandaag, de komende 7 dagen en de weken daarna, plus openstaande jobs
-- **Rond taken af met bewijs**: voorwaardelijke checklists, foto’s, optionele handtekening; jobkits en vaardigheids-gates wanneer u die nodig hebt
-- **Plan de dag**: dispatch, dagrondjes, capaciteitsindicaties, exceptieboard en een snapshot van een ops-KPI (CSV)
-- **Houd het register netjes**: klanten, locaties, apparatuur, printbare QR-stickers
-- **Behandel break/fix-werk**: correctieve intake, foutcodes, jobminuten, opmerkingen, documenten en einde van de garantie
-- **Ondersteun terugkerende inspecties**: verplichtingenpakketten (incl. DE/EN-starter), afsluiten met beoordeling of voorwaardelijk, Prüfnachweis-PDF
-- **Blijf in control**: kantoor- vs. technicirollen, optionele allow-list en achterstallige Nextcloud-notificaties
+- **Zie achterstallig werk als eerste**: vervalbord voor achterstallig, vandaag, de komende 7 dagen en de weken daarna, plus openstaande taken
+- **Rond taken af met bewijs**: voorwaardelijke checklists, foto’s, optionele handtekening; taakpakketten en vaardigheidscontroles wanneer u die nodig hebt
+- **Plan de dag**: planning en toewijzing, dagrondes, capaciteitsindicaties, uitzonderingsbord en een momentopname van operationele KPI’s (CSV)
+- **Houd het register netjes**: klanten, locaties, apparatuur, afdrukbare QR-stickers
+- **Behandel storingswerk**: correctieve intake, foutcodes, taakminuten, opmerkingen, documenten en garantie-einde
+- **Ondersteun terugkerende inspecties**: verplichtingspakketten (inclusief DE/EN-starters), afsluiten als geslaagd, mislukt of voorwaardelijk, Prüfnachweis-PDF
+- **Blijf in controle**: rollen voor kantoor en technicus, optionele allowlist, achterstallige Nextcloud Notifications
 
 ## Duidelijke grenzen
 
-- Prüfnachweis-PDF’s zijn operationele bewijsverzamelingen. Geen juridische certificaten. Vooraf ingevulde checklists zijn sjablonen, geen juridisch advies.
-- Klanten vormen hier een veldregister. Zelfde naam in een andere bedrijfsapp is niet hetzelfde record; er wordt niets automatisch samengevoegd.
-- Optionele voorraad-deductie na sluiting blijft standaard uit en blokkeert nooit het afronden van een job.
-
-## Vroege release: feedback welkom
-
-Dit is de eerste Nextcloud App Store-release. De app is volledig functioneel en getest, maar is nog niet breed gebruikt in de praktijk. Meldingen van bugs en feature requests zijn zeer welkom: https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues
+- Prüfnachweis-PDF’s zijn operationele bewijspakketten, geen juridische certificaten. Vooraf ingevulde checklists zijn sjablonen, geen juridisch advies.
+- Klanten vormen hier een veldregister. Dezelfde naam in een andere bedrijfsapp is niet hetzelfde record; er wordt niets automatisch samengevoegd.
+- Optionele voorraadaftrek na afsluiting blijft standaard uitgeschakeld en blokkeert het afronden van een taak nooit.
 
 ## Feedback welkom
 
-We verbeteren deze app met gebruik in de praktijk. Bugmeldingen, struikelblokken en ideeën helpen. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) of mail naar info@software-by-design.de. Uw feedback bepaalt mede wat we als volgende bouwen.
+Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van fouten, onhandigheden en ideeën helpen ons vooruit. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) of schrijf naar info@software-by-design.de. Uw feedback bepaalt direct wat wij als volgende bouwen.
 
 ## Vereisten
 
