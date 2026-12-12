@@ -16,7 +16,7 @@
 	<summary lang="pl">Proszę utrzymywać wizyty konserwacyjne zgodnie z harmonogramem w Państwa Nextcloud dzięki tablicy terminów, zleceniom roboczym i PDF Servicebericht.</summary>
 	<summary lang="sv">Missa aldrig ett underhållsbesök igen: förfallotavla, arbetsorder och servicerapport i er Nextcloud</summary>
 	<summary lang="nb">Aldri glipp av et vedlikeholdsbesøk igjen: forfallstavle, arbeidsordrer og servicerapport i Nextcloud-en deres</summary>
-	<summary lang="pt">Pare de falhar visitas de manutenção: quadro de vencimentos, ordens de serviço e Servicebericht no seu Nextcloud</summary>
+	<summary lang="pt">Mantenham as visitas de manutenção em dia no vosso Nextcloud com um quadro de vencimentos, ordens de serviço e um PDF Servicebericht.</summary>
 	<summary lang="ru">Хватит пропускать обслуживания: доска сроков, наряды и Servicebericht на вашем Nextcloud</summary>
 	<summary lang="tr">Bakım ziyaretlerini kaçırmayı bırakın: vade panosu, iş emirleri ve Nextcloud'unuzda Servicebericht</summary>
 	<summary lang="zh-hans">不再错过维保上门：到期看板、工单与 Servicebericht，尽在您的 Nextcloud</summary>
@@ -339,31 +339,31 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB eller PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
-# Saiba o que vence. Feche no campo.
+# Vejam o que têm de manutenção em atraso e fechem visitas no terreno
 
-O MaintenanceCheck corre manutenção recorrente e corretiva no Nextcloud que já aloja. Ponha clientes, locais e equipamento num registo. Agende por calendário ou contador. Transforme visitas vencidas em ordens de serviço com checklists, fotos e assinaturas opcionais, depois entregue ao escritório um Servicebericht em PDF.
+Giram manutenção recorrente e corretiva com o MaintenanceCheck, no Nextcloud que já utilizam. Mantenham clientes, locais e equipamentos num único registo, agendem por calendário ou por contador e transformem visitas vencidas em ordens de serviço com listas de verificação, fotografias e assinaturas opcionais, e depois entreguem ao escritório um PDF Servicebericht.
 
-**App web gratuita** (AGPL-3.0-or-later). Apps companion: https://nextcloud.software-by-design.de/
+Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later). Encontrem as aplicações móveis e de terminal em https://nextcloud.software-by-design.de/
 
-## Porque as equipas a instalam
+## Porque é que as equipas o instalam
 
-- **Veja primeiro o trabalho em atraso**: quadro de vencimentos para atrasado, hoje, próximos 7 dias e as semanas seguintes, mais trabalhos abertos
-- **Feche trabalhos com evidência**: checklists condicionais, fotos, assinatura opcional; kits de trabalho e portas de competência quando precisar
-- **Planeie o dia**: despacho, tours diárias, dicas de capacidade, quadro de exceções e um snapshot KPI de operações (CSV)
-- **Mantenha o registo limpo**: clientes, locais, equipamento, autocolantes QR imprimíveis
-- **Trabalho break/fix**: entrada corretiva, códigos de falha, minutos de trabalho, comentários, docs e fim de garantia
-- **Inspeções recorrentes**: pacotes de obrigações (incl. iniciais DE/EN), fecho aprovado/reprovado/condicional, PDF Prüfnachweis
-- **Controlo**: papéis escritório vs técnico, lista de permissão opcional, notificações Nextcloud de atraso
+- **Vejam primeiro o trabalho em atraso**: quadro de vencimentos para atrasado, hoje, próximos 7 dias e semanas seguintes, além dos trabalhos abertos
+- **Concluam trabalhos com evidência**: listas de verificação condicionais, fotografias, assinatura opcional; kits de trabalho e filtros de competências quando precisarem
+- **Planeiem o dia**: distribuição, rondas diárias, indicações de capacidade, quadro de exceções e um snapshot de KPI operacionais (CSV)
+- **Mantenham o registo arrumado**: clientes, locais, equipamentos, autocolantes QR imprimíveis
+- **Tratem do trabalho corretivo (break/fix)**: entrada corretiva, códigos de falha, minutos de trabalho, comentários, documentos e fim da garantia
+- **Apoiem inspeções recorrentes**: pacotes de obrigações (incluindo iniciadores DE/EN), fecho aprovado/reprovado/condicional, PDF Prüfnachweis
+- **Mantenham o controlo**: papéis de escritório versus técnico, lista de autorização opcional, notificações Nextcloud de trabalhos em atraso
 
 ## Limites claros
 
-- Os PDFs Prüfnachweis são pacotes de evidência operacional, não certificados legais. As checklists semeadas são modelos, não aconselhamento jurídico.
-- Os clientes aqui são um registo de campo. O mesmo nome noutra app de negócio ≠ o mesmo registo; nada funde sozinho.
-- A saída de stock opcional após o fecho fica desligada por omissão e nunca bloqueia terminar um trabalho.
+- Os PDFs Prüfnachweis são pacotes de evidência operacional, não certificados legais. As listas de verificação pré-carregadas são modelos, não aconselhamento jurídico.
+- Os clientes aqui são um registo de campo. O mesmo nome noutra aplicação empresarial ≠ o mesmo registo; nada se funde automaticamente.
+- A baixa opcional de stock depois do fecho permanece desligada por omissão e nunca bloqueia a conclusão de um trabalho.
 
 ## O vosso feedback é bem-vindo
 
-Melhoramos esta app com o uso real. Relatórios de bugs, arestas e ideias ajudam. Abram um issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
+Melhoramos esta aplicação com a utilização real. Relatórios de erros, arestas e ideias ajudam. Abram um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
 
 ## Requisitos
 
