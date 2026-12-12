@@ -20,7 +20,7 @@
 	<summary lang="ru">Соблюдайте график обслуживания в вашем Nextcloud с доской сроков, нарядами и PDF Servicebericht.</summary>
 	<summary lang="tr">Tutun bakım ziyaretlerinizi Nextcloud'unuzda planında; vade panosu, iş emirleri ve Servicebericht PDF'iyle birlikte kullanın.</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中按期安排维保上门，并通过到期看板、工单和 Servicebericht PDF 管理工作</summary>
-	<summary lang="zh-hant">不再錯過維保上門：到期看板、工單與 Servicebericht，盡在您的 Nextcloud</summary>
+	<summary lang="zh-hant">在您的 Nextcloud 中以到期總覽、工單與 Servicebericht PDF 讓維護訪視保持排程</summary>
 	<description><![CDATA[
 # See what maintenance is due and close visits in the field
 
@@ -456,31 +456,31 @@ Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pür�
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# 知道什麼到期。在現場閉環。
+# 查看哪些維護到期，並在外勤完成訪視
 
-MaintenanceCheck 在您已有的 Nextcloud 上運行定期和糾正性維保。把客戶、站點和設備放進一個台帳。按行事曆或表計排期。把到期上門變成帶檢查表、照片和可選簽名的工單，然後交給辦公室一份 Servicebericht PDF。
+在您已託管的 Nextcloud 上以 MaintenanceCheck 執行定期與矯正性維護。在一個登記冊中保存客戶、站點與設備，按行事曆或儀表讀數排程，並將到期訪視轉為具清單、照片與可選簽名的工單，然後將 Servicebericht PDF 交給辦公室。
 
-**免費網頁應用**（AGPL-3.0-or-later）。配套應用：https://nextcloud.software-by-design.de/
+使用網頁應用程式免費 — 無授權費（AGPL-3.0-or-later）。在 https://nextcloud.software-by-design.de/ 尋找移動與終端應用。
 
 ## 團隊為什麼安裝它
 
-- **先看逾期的工作**：逾期、今天、未來 7 天和其後幾週的到期看板，加上未完成工作
-- ****帶證據完工**：條件式檢查表、照片、可選簽名；需要時有作業包和技能門檻
-- **規劃一天**：派單、日巡迴、容量提示、異常看板和一份營運 KPI 快照（CSV）
-- **台帳保持整潔**：客戶、站點、設備、可列印 QR 貼紙
-- **處理 break/fix**：糾正性受理、故障碼、工時、評論、文件和保固到期
-- **支援定期檢查**：義務包（含 DE/EN 起步版）、合格/不合格/有條件關閉、Prüfnachweis PDF
-- **掌控在手**：辦公室與技術員角色、可選許可名單、逾期的 Nextcloud 通知
+- **先看逾期工作**：逾期、今日、未來 7 天與之後數週的到期總覽，加上未結工作
+- **以證據完成工作**：條件式清單、照片、可選簽名；需要時具作業包與技能閘門
+- **規劃一天**：派遣、日巡訪、容量提示、例外總覽與營運 KPI 快照（CSV）
+- **保持登記冊整潔**：客戶、站點、設備、可列印 QR 貼紙
+- **處理故障修復工作**：矯正性受理、故障代碼、工單分鐘數、評論、文件與保固到期日
+- **支援定期檢查**：義務包（包括 DE/EN 起始包）、通過／失敗／有條件關閉、Prüfnachweis PDF
+- **保持掌控**：辦公室與技術人員角色、可選允許清單、逾期的 Nextcloud 通知
 
 ## 明確邊界
 
-- Prüfnachweis PDF 是營運證據包，不是法定證書。預置檢查表是範本，不是法律意見。
-- 這裡的客戶是現場台帳。其他業務應用裡的同名 ≠ 同一條記錄；不會自動合併。
-- 完工後的可選庫存扣減預設關閉，從不阻礙完成工作。
+- Prüfnachweis PDF 是營運證據包，不是法定證書。預置清單是範本，不是法律意見。
+- 此處的客戶是外勤登記冊。另一業務應用程式中的相同名稱 ≠ 相同記錄；不會自動合併。
+- 完成後的可選庫存扣減預設關閉，永不阻礙完成工作。
 
 ## 歡迎回饋
 
-我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+我們透過實際使用改進本應用程式。錯誤報告、粗糙之處與想法都很有幫助。請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues），或寫信給 info@software-by-design.de。您的回饋直接決定我們接下來打造的內容。
 
 ## 環境需求
 
