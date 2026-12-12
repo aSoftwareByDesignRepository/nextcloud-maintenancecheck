@@ -10,7 +10,7 @@
 	<summary lang="de">Verpassen Sie keine Wartung mehr: Planen Sie Fälligkeiten, Arbeitsaufträge und Serviceberichte in Ihrer Nextcloud</summary>
 	<summary lang="fr">Gardez les visites de maintenance dans les délais dans votre Nextcloud avec un tableau des échéances, des ordres de travail et un PDF Servicebericht</summary>
 	<summary lang="es">Mantenga las visitas de mantenimiento al día en su Nextcloud con un tablero de vencimientos, órdenes de trabajo y un PDF de Servicebericht.</summary>
-	<summary lang="da">Glem aldrig en serviceaftale igen: forfaldentavle, arbejdsordrer og servicerapport i jeres Nextcloud</summary>
+	<summary lang="da">Hold vedligeholdelsesbesøg på tidsplanen i Jeres Nextcloud med en forfaldstavle, arbejdsordrer og en Servicebericht-PDF.</summary>
 	<summary lang="nl">Houd onderhoudsbezoeken op schema in uw Nextcloud, met een vervalbord, werkorders en een Servicebericht-PDF</summary>
 	<summary lang="it">Tenga in programma le visite di manutenzione nella Sua Nextcloud con quadro delle scadenze, ordini di lavoro e un PDF Servicebericht.</summary>
 	<summary lang="pl">Proszę utrzymywać wizyty konserwacyjne zgodnie z harmonogramem w Państwa Nextcloud dzięki tablicy terminów, zleceniom roboczym i PDF Servicebericht.</summary>
@@ -145,35 +145,31 @@ Mejoramos esta aplicación con el uso real. Los informes de errores, las asperez
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB o PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# Vid, hvad der skal laves. Afslut det ude i felten.
+# Se, hvad vedligeholdelse der forfalder, og afslut besøg i marken
 
-MaintenanceCheck kører tilbagevendende og korrigerende vedligeholdelse på den Nextcloud, I allerede hoster. Saml kunder, lokationer og udstyr i ét register. Planlæg efter kalender eller måler. Gør de planlagte besøg til arbejdsordrer med checklister, fotos og valgfri signatur, og overdrag derefter kontoret en Servicebericht-PDF.
+Kør tilbagevendende og korrigerende vedligeholdelse med MaintenanceCheck i den Nextcloud, som I allerede driver. Saml kunder, lokationer og udstyr i ét register, planlæg efter kalender eller måler, og omsæt forfaldne besøg til arbejdsordrer med tjeklister, fotos og valgfrie underskrifter, og overdrag derefter kontoret en Servicebericht-PDF.
 
-**Gratis webapp** (AGPL-3.0-or-later). Companion-apps: https://nextcloud.software-by-design.de/
+Brug webappen gratis — ingen licensafgift (AGPL-3.0-or-later). Find mobil- og terminalapps på https://nextcloud.software-by-design.de/
 
-## Hvorfor teams installerer den
+## Derfor installerer teams appen
 
-- **Se det forsømte først**: due-board for forfaldent, i dag, næste 7 dage og ugerne fremover, plus åbne jobs
-- **Afslut opgaver med dokumentation**: betingede checklister, fotos, valgfri signatur; jobkits og færdigheds-gates når I har brug for det
-- **Planlæg dagen**: dispatch, dagsture, kapacitetstips, undtagelsesboard og et ops KPI-øjebliksbillede (CSV)
-- **Hold registret ryddeligt**: kunder, lokationer, udstyr, printbare QR-klistermærker
-- **Håndtér break/fix-arbejde**: korrigerende indtag, fejlkoder, job-minutter, kommentarer, dokumenter og garantiens udløb
-- **Understøt tilbagevendende inspektioner**: obligations-pakker (inkl. DE/EN-startere), godkend/ikke-godkend/ betinget lukning, Prüfnachweis-PDF
-- **Hold styr på det**: kontor- vs. teknikerroller, valgfri allow-list og forfaldne Nextcloud-notifikationer
+- **Se forfaldent arbejde først**: forfaldstavle for forfaldent, i dag, de næste 7 dage og de kommende uger plus åbne opgaver
+- **Afslut opgaver med dokumentation**: betingede tjeklister, fotos, valgfri underskrift; jobkits og færdighedsgates, når I har brug for dem
+- **Planlæg dagen**: disponering, dagture, kapacitetstips, undtagelsestavle og et drifts-KPI-snapshot (CSV)
+- **Hold registret ryddeligt**: kunder, lokationer, udstyr, trykbare QR-klistermærker
+- **Håndtér break/fix-arbejde**: korrigerende indtag, fejlkoder, jobminutter, kommentarer, dokumenter og garantiens udløb
+- **Understøt tilbagevendende inspektioner**: obligationspakker (inkl. DE-/EN-startere), bestået / ikke bestået / betinget lukning, Prüfnachweis-PDF
+- **Hold kontrollen**: roller til kontor mod tekniker, valgfri tilladelsesliste, forfaldne Nextcloud-notifikationer
 
 ## Klare grænser
 
-- Prüfnachweis-PDF’er er operationelle dokumentationspakker: ikke juridiske certifikater. Forudfyldte checklister er skabeloner, ikke juridisk rådgivning.
-- Kunderne her er et feltregister. Samme navn i en anden forretningsapp er ikke det samme som en post; intet slås sammen automatisk.
-- Valgfri lagerfradrag efter lukning er slået fra som standard og blokerer aldrig for at afslutte et job.
-
-## Tidlig udgivelse: feedback velkommen
-
-Dette er den første Nextcloud App Store-udgivelse. Appen er fuldt funktionel og testet, men har endnu ikke set bred brug i den virkelige verden. Bugrapporter og funktionsønsker modtages meget gerne: https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues
+- Prüfnachweis-PDF'er er operationelle dokumentationspakker, ikke juridiske certifikater. Forudfyldte tjeklister er skabeloner, ikke juridisk rådgivning.
+- Kunder her er et markregister. Samme navn i en anden forretningsapp er ikke samme post; intet flettes af sig selv.
+- Valgfrit lagerfradrag efter lukning forbliver slået fra som standard og blokerer aldrig for at afslutte en opgave.
 
 ## Feedback er velkommen
 
-Vi forbedrer denne app med brug i praksis. Fejlrapporter, friktioner og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) eller skriv til info@software-by-design.de. Jeres feedback former direkte det, vi bygger næste gang.
+Vi forbedrer appen med brug i praksis. Fejlrapporter, ujævnheder og idéer hjælper. Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues), eller skriv til info@software-by-design.de. Jeres feedback former direkte, hvad vi bygger næste gang.
 
 ## Krav
 
