@@ -41,6 +41,7 @@ final class SchemaTableCatalog
 		'mn_plans',
 		'mn_proc_items',
 		'mn_procedures',
+		'mn_push_outbox',
 		'mn_sites',
 		'mn_skills',
 		'mn_tour_stops',
@@ -55,7 +56,6 @@ final class SchemaTableCatalog
 		'mn_wo_signatures',
 		'mn_wo_skills',
 		'mn_work_orders',
-		'mn_push_outbox',
 	];
 
 	/** @var list<string> tables dropped intentionally by later migrations */
