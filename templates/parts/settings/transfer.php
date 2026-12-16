@@ -13,6 +13,7 @@
 $isSystemAdmin = !empty($_['isSystemAdmin']);
 $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastReceipt'] : null;
 ?>
+<div class="mn-page-stack">
 <section class="mn-card mn-section" aria-labelledby="mn-xfer-export-h" id="mn-transfer-export-card">
 	<header class="mn-section__header">
 		<div>
@@ -120,6 +121,7 @@ $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastRec
 		<div id="mn-transfer-import-status" class="mn-form-row__hint" role="status" aria-live="polite"></div>
 	</form>
 </section>
+</div>
 
 <dialog id="mn-transfer-report" class="mn-dialog mn-transfer-report" aria-labelledby="mn-transfer-report-h">
 	<div class="mn-dialog__body">
