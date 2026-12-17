@@ -8,15 +8,15 @@
 	<name>MaintenanceCheck</name>
 	<summary>Keep maintenance visits on schedule in your Nextcloud with a due board, work orders and a Servicebericht PDF</summary>
 	<summary lang="de">Verpassen Sie keine Wartung mehr mit Fälligkeiten, Arbeitsaufträgen und Serviceberichten in Ihrer Nextcloud</summary>
-	<summary lang="fr">Gardez vos visites de maintenance dans les délais dans votre Nextcloud, avec tableau des échéances, ordres de travail et PDF Servicebericht.</summary>
-	<summary lang="es">Mantenga al día las visitas de mantenimiento en su Nextcloud con un tablero de vencimientos, órdenes de trabajo y un PDF de Servicebericht.</summary>
+	<summary lang="fr">Visites de maintenance à jour dans Nextcloud : tableau des échéances, ordres de travail et PDF Servicebericht.</summary>
+	<summary lang="es">Visitas de mantenimiento al día en Nextcloud: tablero de vencimientos, órdenes de trabajo y PDF Servicebericht.</summary>
 	<summary lang="da">Gå ikke glip af vedligeholdelse mere med forfald, arbejdsordrer og servicerapporter i din Nextcloud</summary>
 	<summary lang="nl">Mis geen onderhoud meer met vervaldatums, werkorders en serviceberichten in je Nextcloud.</summary>
 	<summary lang="it">Visite di manutenzione pianificate in Nextcloud, con quadro delle scadenze, ordini di lavoro e PDF Servicebericht.</summary>
 	<summary lang="pl">Pilnowanie wizyt konserwacyjnych w Nextcloud zgodnie z harmonogramem: tablica terminów, zlecenia robocze i PDF Servicebericht.</summary>
 	<summary lang="sv">Håll underhållsbesök i tid i din Nextcloud, med förfallotavla, arbetsordrar och en Servicebericht-PDF.</summary>
 	<summary lang="nb">Hold vedlikeholdsbesøk i rute i din Nextcloud, med forfallstavle, arbeidsordrer og Servicebericht-PDF.</summary>
-	<summary lang="pt">Mantenha as visitas de manutenção em dia no seu Nextcloud, com um quadro de vencimentos, ordens de trabalho e um PDF Servicebericht.</summary>
+	<summary lang="pt">Visitas de manutenção em dia no Nextcloud: quadro de vencimentos, ordens de trabalho e PDF Servicebericht.</summary>
 	<summary lang="ru">Не пропускайте больше ни одного обслуживания: сроки, заказ наряды и сервисные отчёты в вашем Nextcloud</summary>
 	<summary lang="tr">Nextcloud'unuzda bakım ziyaretlerini planında tutun. Vadesi gelenler panosu, iş emirleri ve Servicebericht PDF'i dahildir</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中按期做维保，用到期面板、工单和 Servicebericht PDF 把工作管起来</summary>
