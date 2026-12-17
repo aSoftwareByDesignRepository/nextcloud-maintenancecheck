@@ -5,6 +5,145 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.4.1 - 2026-12-17
+
+### Fixed
+
+- alphabetize push_outbox in schema/uninstall table catalogs
+- resync self-contained dropzone focus ring
+- complete and fix Chinese (zh_CN/zh_TW) translations
+- allow occ app:remove in UninstallRepairFlow (pack sync)
+- sync license companion-device Polish copy
+- drop stale *TableCatalog import in UpgradeBackupIntegrityTest
+- mobileAppStatus available — companion is live on Google Play
+- autoload runtime Composer dependencies
+- refused cleanup can't leak customer/equipment fixture graph
+- catalogue + translate donor-introduced msgids x15
+- classify agent-auth appconfig keys
+- maintenancecheck reopen-cluster catalog heals + pack resync
+- keep 'Check Partner' brand literal in all locales
+- widen agent_tokens.scopes 500→2000, mint 422 on overflow
+- neutral pan-Spanish + usted register in es catalog
+- heal lexeme drift in compound strings after relabel sweep
+- restore de named-seat Platz lexeme via support-us per-app pin
+- re-sync app-layout pack to check-shell GRID donor + shape-B bridge
+- let nav hints ellipsize instead of hard-clipping mid-glyph
+- give emitted mn-* classes a styled home or a documented hook
+- restore color-scheme pins in synced check-shell tokens
+- heal post-seal reopen delta (dead tokens, l10n, %% collapse)
+- tr pluralForm header nplurals=1 — heal header/array/runtime contradiction
+- localized kind labels, no raw enum or preventive fallthrough
+- plural-arity + de seat vocabulary; config-transfer pack resync
+- re-sync config-transfer pack; register n() plural msgids in l10n catalogs
+- listSeats returns mobileSeatsUsed/Limit pack contract keys
+- re-sync license-page pack [hidden] guard + prove phantoms gone
+- pack re-sync, seat-removal validation, l10n plural/lexeme convergence
+- close untranslated gaps — license-page pack propagation, hand-translated headers, sbdlicenseops zh_TW catalog
+- restructure license card into status panel + action row
+- pin accordion chevrons to the trailing edge
+- page-stack child reset must not flatten dialog margins
+- re-sync pack CSS — element+class selector for 480px full-bleed
+- margin:auto on pack dialog — NC core reset uncenters top-layer dialogs
+- toast opacity reveal + transfer surface screenshot craft
+- sync config-transfer pack — schema cache, file-input specificity, sheet clip
+- define --mn-mono token consumed by transfer pack
+- transfer bridge -> app-owned toast channel; toast close armor
+- sync config-transfer pack — positional t() interpolation
+- glob-discover label-in-name locale roster — zh_CN/tr were blind
+- zh_CN msgid-order placeholders — 'Latest {value}{unit} on {date}'
+- translate zh_CN plural msgstrs — committed catalog shipped English cells
+- compact month-cell event chips — no mid-word clip, title always renders
+- sync js emitter to 2-arg CSP register() + pt label-in-name deps
+- selection-window desync + 1.4.0 release notes
+- calendar wave — 33 uncatalogued msgids + 10 untranslated x11 catalogs + tr consistency + tn() plurals
+- helper-inclusive tech filter + stale constructor test + mouse-select render
+
+### Added
+
+- fill store descriptions + summaries to 15 locales
+- localized summaries for all shipped description locales
+- FM-02 attention teacher-dismiss endpoint + S3 banner adoption
+- push outbox service + capabilities + repair catalog updates
+- meter read calls at 600/min with atomic read budget
+- preserve webhook integration and contract updates
+- agent-auth pack integration + E2E auth fixes
+- improve Russian (ru) catalog quality
+- add Russian (ru) catalog
+- converge on shared family license page (_shared/license-page)
+- config & data transfer — encrypted test→prod pack
+
+### Changed
+
+- sync pending worktree changes
+- resync config-transfer
+- commit pending worktree changes
+- resync app-feedback, config-transfer and support-us consumer copies
+- resync support-us/license l10n outputs
+- refresh localized app metadata
+- resync config-transfer hidden-input pin
+- resync config-transfer disclosure affordance
+- resync shared engine (apply locks released post-commit, REPLACE wipe in locked window)
+- rewrite ZH-Hant app-store texts (summary/description)
+- rewrite ZH app-store texts (summary/description)
+- rewrite RU app-store texts (summary/description)
+- rewrite TR app-store texts (summary/description)
+- rewrite NB app-store texts (summary/description)
+- rewrite DA app-store texts (summary/description)
+- rewrite SV app-store texts (summary/description)
+- rewrite PT app-store texts (summary/description)
+- rewrite PL app-store texts (summary/description)
+- rewrite IT app-store texts (summary/description)
+- rewrite NL app-store texts (summary/description)
+- rewrite ES app-store texts (summary/description)
+- rewrite FR app-store texts (summary/description)
+- rewrite DE+EN app-store texts (summary/description)
+- resync config-transfer dropzone
+- register harmonization — cohort-aligned address forms, key-order sync
+- license-page de polish + mirror regen
+- re-sync pack drift (config-transfer/license-page/support-us)
+- re-sync agent-auth pack (drift repair)
+- update js files
+- resync pack (donor l10n annotations)
+- resync pack (webhook failCount + cards marker render)
+- Heal reopen cluster: agent door rerun, webhook contracts, e2e hygiene
+- resync config-transfer pack + ship ApiTrait boundary
+- re-sync shared agent-auth pack (webhook create/test rate-limit, pack updates)
+- add full AGPL-3.0 license text
+- resync shared packs + l10n regeneration
+- l10n: propagate agent-auth strings to all locales
+- l10n: agent-auth pack strings (en source + de formal set)
+- sync agent-auth pack: farm donor heals + controller test coverage
+- agent-auth(css): re-hide closed dialogs — NC shim renders them inline
+- agent-auth: token holders keep section visible; index gate uses app access
+- agent-auth: disable no longer wipes tokens; audit failures non-masking
+- l10n(agent): fill AI-access translations across shipped locales
+- commit pending workspace changes (bulk sync)
+- retarget shell-parity literals to check-shell GRID donor shape
+- use generic phrasing for suite sibling references
+- drop deprecated no-op setAccessible on reflection
+- setAccessible on dropAllTablesAndMetadata reflection
+- define --mn-mono + muted-on-tint tokens (check-shell sync)
+- re-sync shared packs (config-transfer, view-components) + l10n catalog regen
+- l10n: formal register + identical-gap cleanup, zh_TW vocabulary flip
+- seats dark cell clips the seats card — licence persists so full-page is byte-identical to current-dark
+- click through the assign-seats confirm dialog in matrix positive leg
+- retarget license e2e to shared license-page pack hooks
+- allowlist reviewed Scandinavian day abbreviations
+- re-sync config-transfer pack + test-harness fixes
+- r28 lane screenshot + e2e recaptures
+- offline-reconnect toast assert locale-safe
+- l10n: catalog 87 ConfigTransfer runtime msgids + js mirror regen
+- pack re-sync — replace-confirm token width (cramped_form_controls)
+- l10n: zh-Hant/zh_TW catalog + locale wiring
+- nplurals-aware plural-form count in count-plural-grammar
+- l10n: add zh_CN catalog
+- refresh store + due-board captures for calendar nav
+- refresh due-shell snapshots for the calendar nav item
+- assert two-arg CSP register() contract in js mirrors
+- l10n: complete translations across the app language set
+- register /calendar surface in craft matrices + dialog/error legs
+- fix e2e seed + add load-failure leg
+
 ## 1.4.0 - 2026-11-10
 
 ### Added
