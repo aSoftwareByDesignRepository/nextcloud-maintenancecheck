@@ -1722,5 +1722,6 @@
 		"{label} (required)": "{label} (richiesto)",
 		"{name} (deactivated)": "{name} (disattivato)",
 		"“{name}” still has {children}. Deleting the customer removes all of it permanently.": "“{name}” ha ancora {children}. Cancellare il cliente rimuove tutto in modo permanente."
-	}
+	},
+	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

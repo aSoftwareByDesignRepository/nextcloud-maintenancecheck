@@ -11,7 +11,7 @@ declare(strict_types=1);
  * new Function(), which violates strict script-src (nonce) without unsafe-eval.
  * Plural rules for t()/n() come from @nextcloud/l10n getPlural() instead.
  *
- * Usage: php scripts/regenerate-l10n-js.php
+ * Usage: php scripts/regenerate-l10n-js.php [locale ...]
  */
 
 if (PHP_SAPI !== 'cli') {
@@ -25,6 +25,16 @@ foreach (glob($base . '/*.json') ?: [] as $jsonFile) {
 	$locales[] = basename($jsonFile, '.json');
 }
 sort($locales);
+
+$requested = array_slice($argv, 1);
+if ($requested !== []) {
+	$unknown = array_diff($requested, $locales);
+	if ($unknown !== []) {
+		fwrite(STDERR, 'Unknown locale(s): ' . implode(', ', $unknown) . "\n");
+		exit(1);
+	}
+	$locales = array_values(array_intersect($locales, $requested));
+}
 
 foreach ($locales as $lang) {
 	$jsonPath = $base . '/' . $lang . '.json';
