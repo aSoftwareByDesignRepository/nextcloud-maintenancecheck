@@ -30,6 +30,8 @@ use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\DataDownloadResponse;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\ICache;
+use OCP\ICacheFactory;
 use OCP\IRequest;
 use OCP\IUserManager;
 use OCP\IUserSession;
@@ -606,6 +608,12 @@ class MobileController extends Controller
 		);
 		return $params;
 	}
+
+	protected function widgetSnapshotCache(): ICache
+	{
+		return \OCP\Server::get(ICacheFactory::class)->createDistributed('maintenancecheck_wsnap');
+	}
+
 	/**
 	 * Compact widget snapshot (SPEC NH-P2): ONE document per sync — the same
 	 * data the app currently assembles, wrapped with serverNow so countdown
@@ -617,7 +625,8 @@ class MobileController extends Controller
 	public function widgetSnapshot(): JSONResponse
 	{
 		$uid = $this->uid();
-		$cache = \OCP\Server::get(\OCP\ICacheFactory::class)->createDistributed('maintenancecheck_wsnap');
+		$this->gate->assertGatePassed($uid);
+		$cache = $this->widgetSnapshotCache();
 		$key = 'snap:' . $uid;
 		if (($hit = $cache->get($key)) !== null) {
 			return new JSONResponse($hit);
