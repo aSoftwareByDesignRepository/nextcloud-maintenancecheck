@@ -15,6 +15,7 @@ namespace OCA\MaintenanceCheck\Controller {
 namespace OCA\MaintenanceCheck\Tests\Unit\Middleware {
 
 use OCA\MaintenanceCheck\Controller\JsonFallthroughProbeController;
+use OCA\MaintenanceCheck\Exception\AppAccessDeniedException;
 use OCA\MaintenanceCheck\Exception\MobileGateException;
 use OCA\MaintenanceCheck\Exception\NotAuthenticatedException;
 use OCA\MaintenanceCheck\Exception\NotFoundException;
@@ -142,6 +143,14 @@ final class AppAccessMiddlewareJsonFallthroughTest extends TestCase
 	public function testNeighborDenialMappingsRemainStable(): void
 	{
 		$mw = $this->middleware('/apps/maintenancecheck/mobile/v1/due', 'GET');
+		$access = $mw->afterException(
+			new JsonFallthroughProbeController(),
+			'due',
+			new AppAccessDeniedException(AccessControlService::DENIAL_RESTRICTION),
+		);
+		$this->assertSame(Http::STATUS_FORBIDDEN, $access->getStatus());
+		$this->assertSame('app_access_denied', $access->getData()['error']['code']);
+
 		$permission = $mw->afterException(
 			new JsonFallthroughProbeController(),
 			'due',
