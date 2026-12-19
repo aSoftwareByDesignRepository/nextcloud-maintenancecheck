@@ -223,6 +223,9 @@ final class TransferManifest extends AbstractTransferManifest
 			'mn_mobile_seats' => ['class' => 'internal'],
 			// Overdue-reminder dedupe journal — a log, not data.
 			'mn_notif_log' => ['class' => 'log'],
+			// F6 stock-push delivery queue — transient instance-local integration
+			// state, never business data to migrate.
+			'mn_push_outbox' => ['class' => 'internal'],
 			// Evidence blobs: rows name appdata files under source row ids —
 			// remapped ids dead-end the reference; blobs never move.
 			'mn_wo_photos' => ['class' => 'internal'],

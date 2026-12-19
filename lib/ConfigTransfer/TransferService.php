@@ -1689,11 +1689,26 @@ final class TransferService
 	{
 		foreach ($folder->getDirectoryListing() as $node) {
 			if ($node instanceof \OCP\Files\Folder) {
+				if (!$this->backingNodeExists($node, true)) {
+					$this->logMissingBackingNode($node, 'folder');
+					continue;
+				}
 				$this->collectFiles($node, $prefix . '/' . $node->getName(), $files, $total, $budget);
 				continue;
 			}
 			if ($node instanceof \OCP\Files\File) {
-				$content = $node->getContent();
+				if (!$this->backingNodeExists($node, false)) {
+					$this->logMissingBackingNode($node, 'file');
+					continue;
+				}
+				try {
+					$content = $node->getContent();
+				} catch (\Throwable $e) {
+					throw new TransferException('TRANSFER_EXPORT_FAILED', [
+						'step' => 'export_appdata_read',
+						'path' => $node->getPath(),
+					], $e);
+				}
 				$total += strlen($content);
 				if ($total > $budget || $total > TransferFormat::MAX_APPDATA_BYTES) {
 					throw new TransferException('TRANSFER_FILE_TOO_LARGE', ['folder' => $prefix, 'budget' => $budget]);
@@ -1705,6 +1720,38 @@ final class TransferService
 				];
 			}
 		}
+	}
+
+	/**
+	 * Filecache is an index, not the bytes authority: farm/test cleanup and
+	 * storage-level operations can leave a cached node whose backing object is
+	 * already gone. Export must not fatal on that phantom, but a node that
+	 * still exists and cannot be read remains a loud transfer failure.
+	 */
+	private function backingNodeExists(\OCP\Files\Node $node, bool $folder): bool
+	{
+		try {
+			$storage = $node->getStorage();
+			$internalPath = $node->getInternalPath();
+			return $folder
+				? (bool)$storage->is_dir($internalPath)
+				: (bool)$storage->is_file($internalPath);
+		} catch (\Throwable $e) {
+			throw new TransferException('TRANSFER_APPLY_FAILED', [
+				'step' => 'export_appdata_stat',
+				'path' => $node->getPath(),
+			], $e);
+		}
+	}
+
+	private function logMissingBackingNode(\OCP\Files\Node $node, string $kind): void
+	{
+		$this->logger->warning($this->appId . ': config transfer skipping stale appdata filecache entry with missing backing ' . $kind, [
+			'app' => $this->appId,
+			'path' => $node->getPath(),
+			'kind' => $kind,
+			'reason' => 'filecache_backing_missing',
+		]);
 	}
 
 	private function appDataSubdir(string $name): ?\OCP\Files\Folder

@@ -399,6 +399,7 @@ class Application extends App implements IBootstrap
 				$c->get(PushOutboxMapper::class),
 				$c->get(ITimeFactory::class),
 				$c->get(LoggerInterface::class),
+				$c->get(IDBConnection::class),
 			);
 		});
 		$context->registerService(InventoryFlangeService::class, static function ($c): InventoryFlangeService {
