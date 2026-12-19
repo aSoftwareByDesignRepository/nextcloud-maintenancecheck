@@ -8,6 +8,7 @@ use OCA\MaintenanceCheck\AppInfo\Application;
 use OCA\MaintenanceCheck\Exception\AppAccessDeniedException;
 use OCA\MaintenanceCheck\Exception\ConflictException;
 use OCA\MaintenanceCheck\Exception\MobileGateException;
+use OCA\MaintenanceCheck\Exception\NotAuthenticatedException;
 use OCA\MaintenanceCheck\Exception\NotFoundException;
 use OCA\MaintenanceCheck\Exception\PermissionDeniedException;
 use OCA\MaintenanceCheck\Exception\ValidationException;
@@ -76,6 +77,13 @@ class AppAccessMiddleware extends Middleware
 
 		if ($exception instanceof AppAccessDeniedException) {
 			return $this->accessDeniedResponse($exception, $l);
+		}
+		if ($exception instanceof NotAuthenticatedException) {
+			return $this->envelope(
+				'not_authenticated',
+				$l->t('Authentication required.'),
+				Http::STATUS_UNAUTHORIZED,
+			);
 		}
 		if ($exception instanceof PermissionDeniedException) {
 			return $this->envelope('permission_denied', $l->t('You do not have permission for this action.'), Http::STATUS_FORBIDDEN);

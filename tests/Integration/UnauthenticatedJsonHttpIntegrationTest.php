@@ -64,6 +64,23 @@ final class UnauthenticatedJsonHttpIntegrationTest extends IntegrationTestCase
 		$this->assertGreaterThan(40, $checked);
 	}
 
+	public function testAnonymousMobileDueAndCalendarReturn401ErrorEnvelope(): void
+	{
+		if ($this->base === '') {
+			$this->fail('Apache is not reachable at 127.0.0.1 inside the Nextcloud container');
+		}
+		foreach (['/mobile/v1/due', '/mobile/v1/calendar?from=2026-01-01&to=2026-01-31'] as $path) {
+			$result = $this->request('GET', $this->base . '/index.php/apps/maintenancecheck' . $path);
+			$this->assertSame(401, $result['status'], $path . ' body=' . substr($result['body'], 0, 240));
+			$decoded = json_decode($result['body'], true);
+			$this->assertTrue(JsonEnvelope::isError($decoded), $path . ' body=' . substr($result['body'], 0, 240));
+			$this->assertSame('not_authenticated', $decoded['error']['code']);
+			$this->assertIsString($decoded['error']['message']);
+			$this->assertNotSame('', $decoded['error']['message']);
+			$this->assertStringNotContainsString('not_authenticated', (string)$decoded['error']['message']);
+		}
+	}
+
 	public function testAnonymousPostCustomerIsNotCreated(): void
 	{
 		if ($this->base === '') {

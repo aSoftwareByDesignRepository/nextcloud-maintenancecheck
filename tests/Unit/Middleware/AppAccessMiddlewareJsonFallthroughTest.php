@@ -15,7 +15,10 @@ namespace OCA\MaintenanceCheck\Controller {
 namespace OCA\MaintenanceCheck\Tests\Unit\Middleware {
 
 use OCA\MaintenanceCheck\Controller\JsonFallthroughProbeController;
+use OCA\MaintenanceCheck\Exception\MobileGateException;
+use OCA\MaintenanceCheck\Exception\NotAuthenticatedException;
 use OCA\MaintenanceCheck\Exception\NotFoundException;
+use OCA\MaintenanceCheck\Exception\PermissionDeniedException;
 use OCA\MaintenanceCheck\Middleware\AppAccessMiddleware;
 use OCA\MaintenanceCheck\Service\AccessControlService;
 use OCP\AppFramework\Http;
@@ -117,6 +120,43 @@ final class AppAccessMiddlewareJsonFallthroughTest extends TestCase
 		$this->assertInstanceOf(JSONResponse::class, $response);
 		$this->assertSame(Http::STATUS_NOT_FOUND, $response->getStatus());
 		$this->assertSame('not_found', $response->getData()['error']['code']);
+	}
+
+	public function testNotAuthenticatedMapsTo401Envelope(): void
+	{
+		$mw = $this->middleware('/apps/maintenancecheck/mobile/v1/due', 'GET');
+		$response = $mw->afterException(
+			new JsonFallthroughProbeController(),
+			'due',
+			new NotAuthenticatedException(),
+		);
+		$this->assertInstanceOf(JSONResponse::class, $response);
+		$this->assertSame(Http::STATUS_UNAUTHORIZED, $response->getStatus());
+		$body = $response->getData();
+		$this->assertSame('not_authenticated', $body['error']['code']);
+		$this->assertIsString($body['error']['message']);
+		$this->assertNotSame('', $body['error']['message']);
+		$this->assertStringNotContainsString('not_authenticated', (string)$body['error']['message']);
+	}
+
+	public function testNeighborDenialMappingsRemainStable(): void
+	{
+		$mw = $this->middleware('/apps/maintenancecheck/mobile/v1/due', 'GET');
+		$permission = $mw->afterException(
+			new JsonFallthroughProbeController(),
+			'due',
+			new PermissionDeniedException(),
+		);
+		$this->assertSame(Http::STATUS_FORBIDDEN, $permission->getStatus());
+		$this->assertSame('permission_denied', $permission->getData()['error']['code']);
+
+		$gate = $mw->afterException(
+			new JsonFallthroughProbeController(),
+			'due',
+			new MobileGateException('seat_required'),
+		);
+		$this->assertSame(402, $gate->getStatus());
+		$this->assertSame('seat_required', $gate->getData()['error']['code']);
 	}
 }
 

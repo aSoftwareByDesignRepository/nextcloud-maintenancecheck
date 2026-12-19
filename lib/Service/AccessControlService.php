@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\MaintenanceCheck\Service;
 
 use OCA\MaintenanceCheck\AppInfo\Application;
+use OCA\MaintenanceCheck\Exception\NotAuthenticatedException;
 use OCA\MaintenanceCheck\Exception\PermissionDeniedException;
 use OCP\IConfig;
 use OCP\IGroupManager;
@@ -40,7 +41,7 @@ class AccessControlService
 	{
 		$user = $this->userSession->getUser();
 		if ($user === null) {
-			throw new \RuntimeException('not_authenticated');
+			throw new NotAuthenticatedException();
 		}
 		return $user->getUID();
 	}

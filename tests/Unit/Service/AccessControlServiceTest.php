@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\MaintenanceCheck\Tests\Unit\Service;
 
 use OCA\MaintenanceCheck\AppInfo\Application;
+use OCA\MaintenanceCheck\Exception\NotAuthenticatedException;
 use OCA\MaintenanceCheck\Exception\PermissionDeniedException;
 use OCA\MaintenanceCheck\Service\AccessControlService;
 use OCP\IConfig;
@@ -93,7 +94,7 @@ final class AccessControlServiceTest extends TestCase
 
 	public function testCurrentUserIdThrowsWithoutSession(): void
 	{
-		$this->expectException(\RuntimeException::class);
+		$this->expectException(NotAuthenticatedException::class);
 		$this->acl->currentUserId();
 	}
 
