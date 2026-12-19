@@ -1864,16 +1864,32 @@ final class TransferService
 		}
 	}
 
+	private function committedAppConfigValue(string $key): ?string
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('configvalue')
+			->from('appconfig')
+			->where($qb->expr()->eq('appid', $qb->createNamedParameter($this->appId)))
+			->andWhere($qb->expr()->eq('configkey', $qb->createNamedParameter($key)));
+		$result = $qb->executeQuery();
+		$row = $result->fetchAssociative();
+		$result->closeCursor();
+		if (!is_array($row) || !array_key_exists('configvalue', $row)) {
+			return null;
+		}
+		return (string)($row['configvalue'] ?? '');
+	}
+
 	/**
 	 * Whether the current instance holds a value for the key — appconfig
-	 * keys via getAppKeys, store-backed keys via their backing row/field.
+	 * keys via a committed appconfig read, store-backed keys via their backing row/field.
 	 *
 	 * @param array{class:string,refs:?array{kind:string,uid_paths:list<string>,gid_paths:list<string>},unresolved:string,section:?string,security:bool,store:?array{table:string,kind:string,key_col:string,value_col:string,row_id:int,json_col:string,json_key:string}} $spec
 	 */
 	private function keyExists(string $key, array $spec): bool
 	{
 		if (($spec['store'] ?? null) === null) {
-			return in_array($key, $this->config->getAppKeys($this->appId), true);
+			return $this->committedAppConfigValue($key) !== null;
 		}
 		return $this->readKeyValue($key, $spec) !== null;
 	}
@@ -1894,7 +1910,17 @@ final class TransferService
 	{
 		$store = $spec['store'] ?? null;
 		if ($store === null) {
-			return $this->config->getAppValue($this->appId, $key, '');
+			if (($spec['class'] ?? '') === 'secret') {
+				if ($this->appConfig !== null) {
+					try {
+						$this->appConfig->clearCache(true);
+					} catch (\Throwable $e) {
+						throw new TransferException('TRANSFER_PREFLIGHT_FAILED', ['check' => 'appconfig_freshness'], $e);
+					}
+				}
+				return $this->config->getAppValue($this->appId, $key, '');
+			}
+			return $this->committedAppConfigValue($key);
 		}
 		$table = (string)($store['table'] ?? '');
 		if ($table === '' || !$this->db->tableExists($table)) {
