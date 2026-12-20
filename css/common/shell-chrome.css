@@ -351,7 +351,7 @@
 	margin: 0;
 	padding: var(--mn-space-5) var(--mn-space-5) var(--mn-space-7);
 	box-sizing: border-box;
-}
+	flex-shrink: 0;}
 #app-content.mn-app--dashboard .mn-dashboard-alerts .mn-callout {
 	margin: 0;
 }
