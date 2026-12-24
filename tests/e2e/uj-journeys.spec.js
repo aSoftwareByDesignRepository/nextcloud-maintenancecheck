@@ -561,7 +561,16 @@ test.describe('UJ journeys', () => {
 		const stamp = Date.now()
 		const types = await api(page, 'GET', '/index.php/apps/maintenancecheck/api/equip-types?limit=1&offset=0')
 		const maint = await api(page, 'GET', '/index.php/apps/maintenancecheck/api/maint-types?limit=1&offset=0')
-		const procs = await api(page, 'GET', '/index.php/apps/maintenancecheck/api/procedures?limit=5&offset=0')
+		// Seed the procedure we execute instead of trusting the first row of
+		// the shared catalog to have checklist items (item-less procedure →
+		// no OK button and a false red).
+		const proc = await api(page, 'POST', '/index.php/apps/maintenancecheck/api/procedures', {
+			code: `uj_phone_${stamp}`,
+			title: `UJ phone ${stamp}`,
+			locale: 'en',
+			items: [{ code: 'phone_check', label: 'Phone check', required: true, sortOrder: 1 }],
+		})
+		expectOk(proc, 'procedure')
 		const customer = await api(page, 'POST', '/index.php/apps/maintenancecheck/api/customers', {
 			name: `UJ480 ${stamp}`,
 		})
@@ -579,7 +588,7 @@ test.describe('UJ journeys', () => {
 			firstDueOn: serverToday,
 		})
 		const wo = await api(page, 'POST', `/index.php/apps/maintenancecheck/api/visits/${plan.data.openVisit.id}/work-orders`, {
-			procedureId: procs.data.data[0].id,
+			procedureId: proc.data.id,
 		})
 		expectOk(wo, 'wo')
 		await api(page, 'POST', `/index.php/apps/maintenancecheck/api/work-orders/${wo.data.id}/transition`, { to: 'ready' })

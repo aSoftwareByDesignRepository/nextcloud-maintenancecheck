@@ -119,6 +119,12 @@
 	padding: var(--mn-space-5, 24px);
 	margin-top: var(--mn-space-5, 24px);
 }
+#content.app-maintenancecheck #app-content .mn-main > .mn-card,
+#content.app-maintenancecheck #app-content .mn-main > .mn-section,
+#content.app-maintenancecheck #app-content .mn-page-stack > .mn-card,
+#content.app-maintenancecheck #app-content .mn-page-stack > .mn-section {
+	margin-top: 0;
+}
 #content.app-maintenancecheck #app-content .mn-section:first-child,
 #content.app-maintenancecheck #app-content .mn-main > .mn-section:first-of-type,
 #content.app-maintenancecheck #app-content .mn-main > .mn-card:first-of-type,

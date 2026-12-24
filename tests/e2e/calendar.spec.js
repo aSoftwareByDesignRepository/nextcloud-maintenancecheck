@@ -356,7 +356,10 @@ test.describe('calendar: responsive + a11y (F-2 / MH-11)', () => {
 	test('month cells never clip event chips — title renders, badges/icons stay inside', async ({ page }) => {
 		test.skip(!officeCreds, 'Requires NC_ADMIN_USER / NC_ADMIN_PASS')
 		await login(page, officeCreds)
-		for (const width of [768, 1440]) {
+		// ≤768.98px the cells collapse to date+count and event chips are
+		// display:none (month chips only exist above the breakpoint), so the
+		// chip-layout contract starts at 769.
+		for (const width of [769, 1440]) {
 			await page.setViewportSize({ width, height: 900 })
 			await page.goto('/apps/maintenancecheck/calendar')
 			const grid = page.locator('.mn-cal-grid')

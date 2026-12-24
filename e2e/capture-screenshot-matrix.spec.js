@@ -323,10 +323,12 @@ async function driveLicenseSeats(page) {
 			licensePositiveCaptured = true
 			const picker = page.locator('.mn-license-seat-picker')
 			await page.locator('#mn-seat-user-search').fill(SEAT_UID_EXTRA)
+			// The picker is a multi-select listbox (li[role=option], toggled by
+			// click + aria-selected) — there are no checkbox inputs.
 			const option = page.locator(
-				`#mn-seat-search-results li[data-user-id="${SEAT_UID_EXTRA}"] input[type="checkbox"]`)
+				`#mn-seat-search-results li[data-user-id="${SEAT_UID_EXTRA}"]`)
 			await expect(option).toBeVisible({ timeout: 15_000 })
-			await option.check()
+			await option.click()
 			await expect(page.locator('#mn-seat-assign-selected'),
 				'positive state: assign-selected must paint once selection is non-empty')
 				.toBeVisible()

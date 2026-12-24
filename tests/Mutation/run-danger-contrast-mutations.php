@@ -30,7 +30,7 @@ runMutations(dirname(__DIR__, 2), 'DesignSystemDangerContrastContractTest', [
 	[
 		'name' => 'danger-fill-token-points-at-tint',
 		'file' => $tokens,
-		'search' => '--mn-danger-fill: var(--color-element-error, #c90000);',
+		'search' => '--mn-danger-fill: var(--color-element-error, var(--color-error));',
 		'replace' => '--mn-danger-fill: var(--color-error, #FFE7E7);',
 	],
 	[
@@ -42,7 +42,7 @@ runMutations(dirname(__DIR__, 2), 'DesignSystemDangerContrastContractTest', [
 	[
 		'name' => 'dark-theme-danger-darken-dropped',
 		'file' => $tokens,
-		'search' => "body[data-theme-dark],\nbody[data-theme-dark-highcontrast] {\n\t--mn-danger-fill: color-mix(in srgb, var(--color-element-error, #ff5050) 52%, var(--color-main-background));",
-		'replace' => "body[data-theme-dark],\nbody[data-theme-dark-highcontrast] {\n\t--mn-danger-fill: var(--color-element-error, #ff5050);",
+		'search' => "body[data-theme-dark],\nbody[data-theme-dark-highcontrast],\nbody[data-theme-dark] #content.app-maintenancecheck,\nbody[data-theme-dark-highcontrast] #content.app-maintenancecheck {\n\t--mn-danger-fill: color-mix(\n\t\tin srgb,\n\t\tvar(--color-element-error, var(--color-error)) 40%,\n\t\tvar(--color-main-background)\n\t);",
+		'replace' => "body[data-theme-dark],\nbody[data-theme-dark-highcontrast],\nbody[data-theme-dark] #content.app-maintenancecheck,\nbody[data-theme-dark-highcontrast] #content.app-maintenancecheck {\n\t--mn-danger-fill: var(--color-element-error, var(--color-error));",
 	],
 ]);

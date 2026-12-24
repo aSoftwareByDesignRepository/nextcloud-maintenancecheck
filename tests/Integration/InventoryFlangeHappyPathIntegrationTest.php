@@ -7,10 +7,13 @@ namespace OCA\MaintenanceCheck\Tests\Integration;
 use OCA\InventoryCheck\Db\BalanceMapper;
 use OCA\InventoryCheck\Db\MovementMapper;
 use OCA\InventoryCheck\Public\StockIssueRequest;
+use OCA\InventoryCheck\Service\FlangeService as InventoryFlange;
 use OCA\InventoryCheck\Service\ItemService;
 use OCA\InventoryCheck\Service\LocationService;
 use OCA\InventoryCheck\Service\MovementService;
+use OCA\InventoryCheck\Service\QtyScale;
 use OCA\MaintenanceCheck\Service\InventoryFlangeService;
+use OCP\IConfig;
 use OCP\Server;
 
 /**
@@ -25,6 +28,7 @@ final class InventoryFlangeHappyPathIntegrationTest extends IntegrationTestCase
 	private ?bool $prevEnabled = null;
 	private ?string $prevPolicy = null;
 	private ?int $prevLocation = null;
+	private ?string $prevIvMaintFlange = null;
 
 	/** @var list<int> */
 	private array $itemIds = [];
@@ -44,6 +48,13 @@ final class InventoryFlangeHappyPathIntegrationTest extends IntegrationTestCase
 				$flange->setLocationPolicy($this->prevPolicy);
 			}
 			$flange->setExplicitLocationId($this->prevLocation);
+			if ($this->prevIvMaintFlange !== null) {
+				Server::get(IConfig::class)->setAppValue(
+					'inventorycheck',
+					InventoryFlange::KEY_MAINT_ENABLED,
+					$this->prevIvMaintFlange,
+				);
+			}
 		} catch (\Throwable) {
 		}
 		parent::tearDown();
@@ -68,6 +79,19 @@ final class InventoryFlangeHappyPathIntegrationTest extends IntegrationTestCase
 		$this->prevEnabled = $flange->isEnabled();
 		$this->prevPolicy = $flange->locationPolicy();
 		$this->prevLocation = $flange->explicitLocationId();
+		// IV gates the in-process StockIssueFacade with its own opt-in toggle
+		// (StockIssueFacade::issueBySkuBundle → flange_disabled). The happy
+		// path spans both apps, so enable and restore that side too.
+		$ivConfig = Server::get(IConfig::class);
+		$this->prevIvMaintFlange = $ivConfig->getAppValue('inventorycheck', InventoryFlange::KEY_MAINT_ENABLED, '0');
+		$ivConfig->setAppValue('inventorycheck', InventoryFlange::KEY_MAINT_ENABLED, '1');
+
+		// MovementService takes storage ints; the public facade takes display
+		// quantities and converts via QtyScale. On an instance with fractional
+		// quantities enabled (qty_scale=3, one-way) mixing the two would seed
+		// 10 storage and issue 3000 → phantom insufficient_stock. Convert both.
+		$seedQty = QtyScale::toStorage($ivConfig, 10);
+		$issueQty = QtyScale::toStorage($ivConfig, 3);
 
 		$suffix = bin2hex(random_bytes(3));
 		$loc = $locations->create(self::ACTOR, [
@@ -85,10 +109,10 @@ final class InventoryFlangeHappyPathIntegrationTest extends IntegrationTestCase
 		$locId = (int)$loc['id'];
 		$this->itemIds[] = $itemId;
 
-		$movements->receive(self::ACTOR, $itemId, $locId, 10, 'f6-seed');
+		$movements->receive(self::ACTOR, $itemId, $locId, $seedQty, 'f6-seed');
 		$before = $balances->findPair($itemId, $locId);
 		$this->assertNotNull($before);
-		$this->assertSame(10, $before->getQty());
+		$this->assertSame($seedQty, $before->getQty());
 
 		$flange->setEnabled(true);
 		$flange->setLocationPolicy(InventoryFlangeService::POLICY_EXPLICIT);
@@ -103,7 +127,7 @@ final class InventoryFlangeHappyPathIntegrationTest extends IntegrationTestCase
 
 		$after = $balances->findPair($itemId, $locId);
 		$this->assertNotNull($after);
-		$this->assertSame(7, $after->getQty());
+		$this->assertSame($seedQty - $issueQty, $after->getQty());
 
 		$posted = $movementMapper->findByRef(StockIssueRequest::REF_MAINT_WO, $woId);
 		$this->assertNotSame([], $posted);
@@ -113,7 +137,7 @@ final class InventoryFlangeHappyPathIntegrationTest extends IntegrationTestCase
 				$qtySum += abs((int)$mov->getQtyDelta());
 			}
 		}
-		$this->assertSame(3, $qtySum);
+		$this->assertSame($issueQty, $qtySum);
 
 		// Idempotent replay must soft-succeed without double-consuming stock.
 		$replay = $flange->issueForWorkOrder(self::ACTOR, $woId, [
@@ -122,6 +146,6 @@ final class InventoryFlangeHappyPathIntegrationTest extends IntegrationTestCase
 		$this->assertSame('ok', $replay['sync']);
 		$afterReplay = $balances->findPair($itemId, $locId);
 		$this->assertNotNull($afterReplay);
-		$this->assertSame(7, $afterReplay->getQty());
+		$this->assertSame($seedQty - $issueQty, $afterReplay->getQty());
 	}
 }

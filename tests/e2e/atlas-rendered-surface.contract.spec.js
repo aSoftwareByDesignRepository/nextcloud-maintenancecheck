@@ -42,8 +42,9 @@ const SURFACES = [
  * Intentional marker-less designs: the checklist renders custom
  * result buttons per row (no bullets by design), the quick-start card is a
  * counter-styled step list, tour stops render order numbers inside the row,
- * and the chips "empty" row is a single hint row — none of them are
- * bullet-style content lists.
+ * the chips "empty" row is a single hint row, the work-order items list is
+ * card-styled, and the needs-attention list is a status list of count+link
+ * rows — none of them are bullet-style content lists.
  */
 const LIST_ALLOW = [
 	'.mn-checklist',
@@ -51,6 +52,7 @@ const LIST_ALLOW = [
 	'.mn-tour-stops',
 	'.mn-chips__empty',
 	'.mn-wo-list__items',
+	'.mn-attention__list',
 ].join(', ')
 
 test.describe('Rendered-surface contract', () => {

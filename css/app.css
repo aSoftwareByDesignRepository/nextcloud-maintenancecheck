@@ -853,16 +853,6 @@ textarea.mn-input {
 #app-content.mn-app .mn-card.mn-card--table-solo .mn-pagination {
 	padding: var(--mn-space-3, 12px) var(--mn-space-5, 24px) var(--mn-space-5, 24px);
 }
-#content.app-maintenancecheck #app-content .mn-visits-toolbar + .mn-card.mn-card--table-solo,
-#content.app-maintenancecheck #app-content .mn-exceptions-toolbar + .mn-card.mn-card--table-solo,
-#content.app-maintenancecheck #app-content .mn-tours-toolbar + .mn-card.mn-card--table-solo,
-#content.app-maintenancecheck #app-content .mn-filter-panel + .mn-card.mn-card--table-solo,
-#app-content.mn-app .mn-visits-toolbar + .mn-card.mn-card--table-solo,
-#app-content.mn-app .mn-exceptions-toolbar + .mn-card.mn-card--table-solo,
-#app-content.mn-app .mn-tours-toolbar + .mn-card.mn-card--table-solo,
-#app-content.mn-app .mn-filter-panel + .mn-card.mn-card--table-solo {
-	margin-top: var(--mn-space-5, 24px);
-}
 
 /* Compact title + actions strip inside table-solo (catalogs / detail) — white, not soft-band. */
 .mn-table-toolbar {

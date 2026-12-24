@@ -21,6 +21,7 @@
 	<summary lang="tr">Nextcloud'unuzda bakım ziyaretlerini planında tutun. Vadesi gelenler panosu, iş emirleri ve Servicebericht PDF'i dahildir</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中按期做维保，用到期面板、工单和 Servicebericht PDF 把工作管起来</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 以到期看板、工單與 Servicebericht PDF 讓維護訪視保持排程。</summary>
+	<summary lang="pt-br">Organize manutenção recorrente e corretiva: quadro de vencimentos, ordens de serviço, checklists e PDF Servicebericht</summary>
 	<description><![CDATA[
 # See what maintenance is due and close visits in the field
 
@@ -486,13 +487,36 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL／MariaDB 或 PostgreSQL
 ]]></description>
+	<description lang="pt-br"><![CDATA[# Veja o que vence na manutenção e encerre as visitas em campo
 
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/01.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/02.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/03.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/04.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/05.png</screenshot>
-	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/06.png</screenshot>
+O MaintenanceCheck cuida da manutenção recorrente e corretiva no servidor Nextcloud que você já hospeda. Clientes, locais e equipamentos ficam em um único cadastro. O agendamento segue calendário ou leitura de medidor. Visitas vencidas viram ordens de serviço com checklists, fotos e assinatura opcional. No fim, o escritório recebe um PDF Servicebericht.
+
+O aplicativo web é gratuito, sem taxa de licença (AGPL-3.0-or-later). Os aplicativos para celular e terminal estão em https://nextcloud.software-by-design.de/
+
+## Por que as equipes instalam
+
+- **Atrasos aparecem primeiro**: quadro de vencimentos para o que está atrasado, vence hoje, vence nos próximos 7 dias e nas semanas seguintes, além das ordens abertas
+- **Trabalho encerrado com evidência**: checklists condicionais, fotos e assinatura opcional, com kits de trabalho e requisitos de qualificação quando necessário
+- **Dia planejado**: despacho, rotas diárias, dicas de capacidade, quadro de exceções e um retrato de KPIs operacionais (CSV)
+- **Cadastro organizado**: clientes, locais e equipamentos, com etiquetas QR para imprimir
+- **Correções tratadas**: entrada corretiva, códigos de falha, minutos da ordem, comentários, documentos e fim da garantia
+- **Inspeções recorrentes apoiadas**: pacotes de obrigações (com modelos iniciais DE/EN), fechamento aprovado, reprovado ou condicional, e um PDF Prüfnachweis
+- **Controle de acesso**: perfis de escritório e de técnico, lista de permitidos opcional e notificações do Nextcloud para atrasos
+
+## Limites claros
+
+- Os PDFs Prüfnachweis são pacotes de evidência operacional, não certificados legais. As checklists pré-carregadas são modelos, não orientação jurídica.
+- Os clientes aqui são um cadastro de campo. Um cliente com o mesmo nome em outro aplicativo de negócio é outro registro. Nada é mesclado automaticamente.
+- A baixa opcional de estoque após o fechamento fica desligada por padrão e nunca impede a conclusão de uma ordem.
+
+## Comentários são bem-vindos
+
+Melhoramos este aplicativo com o uso real. Relatos de bugs, pontos ásperos e ideias ajudam. Abra um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues) ou escreva para info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32 a 35 · PHP 8.2 a 8.5 · MySQL ou PostgreSQL]]></description>
+
 	<version>1.4.2</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de">Software by Design GbR</author>
@@ -502,30 +526,27 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 	<website>https://nextcloud.software-by-design.de</website>
 	<bugs>https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/issues</bugs>
 	<repository>https://github.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck.git</repository>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/01.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/02.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/03.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/04.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/05.png</screenshot>
+	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-maintenancecheck/refs/heads/main/screenshots/appstore/06.png</screenshot>
 	<donation type="other" title="Software by Design">https://nextcloud.software-by-design.de/</donation>
 	<dependencies>
-		<nextcloud min-version="32" max-version="35"/>
 		<php min-version="8.2" max-version="8.5"/>
 		<database>mysql</database>
 		<database>pgsql</database>
-	</dependencies>
+	<nextcloud min-version="32" max-version="35"/>
+		</dependencies>
 	<!-- No <navigation> here: the menu entry is registered conditionally via
 	     NavGate — a static entry would advertise the app to users the
 	     access gate denies. -->
-	<commands>
-		<command>OCA\MaintenanceCheck\Command\UpgradeBackupCommand</command>
-		<command>OCA\MaintenanceCheck\Command\SeedReferenceDatasetCommand</command>
-		<command>OCA\MaintenanceCheck\Command\ConfigExportCommand</command>
-		<command>OCA\MaintenanceCheck\Command\ConfigImportCommand</command>
-		<command>OCA\MaintenanceCheck\Command\ConfigReconcileCommand</command>
-	</commands>
-
-	<repair-steps>
-		<install>
-			<step>OCA\MaintenanceCheck\Repair\EnsureMaintenanceCheckSchema</step>
-			<step>OCA\MaintenanceCheck\Repair\SeedBuiltinProcedurePacks</step>
-			<step>OCA\MaintenanceCheck\Repair\EnsureAgentTables</step>
-		</install>
+	<background-jobs>
+		<job>OCA\MaintenanceCheck\BackgroundJob\OverdueReminderJob</job>
+		<job>OCA\MaintenanceCheck\BackgroundJob\PushOutboxRetryJob</job>
+	</background-jobs>
+<repair-steps>
 		<pre-migration>
 			<step>OCA\MaintenanceCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\MaintenanceCheck\Repair\BackupBeforeUpdate</step>
@@ -537,14 +558,23 @@ Bu uygulamayı gerçek kullanımla geliştiriyoruz. Hata raporları, pürüzler 
 			<step>OCA\MaintenanceCheck\Repair\EnsureAgentTables</step>
 			<step>OCA\MaintenanceCheck\Repair\BackfillFailedInventorySyncPushOutbox</step>
 		</post-migration>
+		<install>
+			<step>OCA\MaintenanceCheck\Repair\EnsureMaintenanceCheckSchema</step>
+			<step>OCA\MaintenanceCheck\Repair\SeedBuiltinProcedurePacks</step>
+			<step>OCA\MaintenanceCheck\Repair\EnsureAgentTables</step>
+		</install>
 		<uninstall>
 			<step>OCA\MaintenanceCheck\Repair\UninstallDropTables</step>
 			<step>OCA\MaintenanceCheck\Repair\UninstallAgentTables</step>
 		</uninstall>
 	</repair-steps>
 
-	<background-jobs>
-		<job>OCA\MaintenanceCheck\BackgroundJob\OverdueReminderJob</job>
-		<job>OCA\MaintenanceCheck\BackgroundJob\PushOutboxRetryJob</job>
-	</background-jobs>
-</info>
+	<commands>
+		<command>OCA\MaintenanceCheck\Command\UpgradeBackupCommand</command>
+		<command>OCA\MaintenanceCheck\Command\SeedReferenceDatasetCommand</command>
+		<command>OCA\MaintenanceCheck\Command\ConfigExportCommand</command>
+		<command>OCA\MaintenanceCheck\Command\ConfigImportCommand</command>
+		<command>OCA\MaintenanceCheck\Command\ConfigReconcileCommand</command>
+	</commands>
+
+	</info>

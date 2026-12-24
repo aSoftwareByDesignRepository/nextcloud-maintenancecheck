@@ -50,7 +50,7 @@ $mnAttentionLabels = [
 		<button type="button" class="button mn-attention__teacher-dismiss" data-attention-teacher-dismiss aria-label="<?php p($l->t('Dismiss')); ?>"><?php p($l->t('Dismiss')); ?></button>
 	</p>
 	<?php endif; ?>
-	<ul class="mn-attention__list" role="status">
+	<ul class="mn-attention__list" role="list" aria-live="polite">
 		<?php foreach ($mnAttentionItems as $mnAtt): ?>
 			<?php
 			$mnAttKind = (string)($mnAtt['kind'] ?? '');

@@ -62,10 +62,15 @@ test.describe('visual fix regressions (r3)', () => {
 	test.beforeEach(async ({}, testInfo) => {
 		test.skip(testInfo.project.name !== 'chromium-1280', 'rendered proofs run once')
 	})
-	test.beforeAll(async () => {
+	test.beforeAll(async ({}, testInfo) => {
+		// The theme mutex is shared with theme-a11y-matrix / theme-visual and a
+		// peer can hold it for minutes. Hooks run on the 60s config timeout,
+		// not test.setTimeout, so extend the hook before blocking on the lock.
+		testInfo.setTimeout(30 * 60_000)
 		await acquireThemeLock()
 	})
-	test.afterAll(async ({ browser }) => {
+	test.afterAll(async ({ browser }, testInfo) => {
+		testInfo.setTimeout(5 * 60_000)
 		try {
 			const ctx = await browser.newContext()
 			const page = await ctx.newPage()

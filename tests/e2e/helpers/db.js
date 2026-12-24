@@ -15,10 +15,13 @@ const nextcloudRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..
 /** @param {string} sql */
 export function dbExec(sql) {
 	try {
+		// Read the DB root password from the mariadb container environment
+		// instead of pinning one instance's password here (a stale hardcoded
+		// value silently turned every backstop cleanup into a no-op).
 		return execFileSync('docker', [
-			'compose', 'exec', '-T', 'mariadb', 'mariadb',
-			'-u', 'nextcloud', '-pnextcloud_password', 'nextcloud', '-e', sql,
-		], { cwd: nextcloudRoot, encoding: 'utf8', timeout: 60_000 })
+			'compose', 'exec', '-T', 'mariadb', 'bash', '-lc',
+			'mariadb -u root -p"$MYSQL_ROOT_PASSWORD" nextcloud',
+		], { cwd: nextcloudRoot, encoding: 'utf8', timeout: 60_000, input: sql })
 	} catch { /* best-effort — backstop only */ }
 	return ''
 }
