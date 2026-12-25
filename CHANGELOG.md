@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.4.3 - 2026-12-25
+
+### Security
+
+- Mobile API reads now return 401 for anonymous callers instead of serving content; the companion login flow is unaffected.
+
+### Fixed
+
+- Widget responses revalidate the mobile entitlement before serving a cache hit, so a revoked or expired companion no longer reads stale data.
+- Config transfer: the export and stock-push completion paths now fail safe (a mid-transfer error no longer leaves a half-committed state), and appconfig state is read as committed.
+- Responsive card content no longer overflows narrow table rows.
+- Restored Spanish visit grammar and plural metadata; repaired remaining owned l10n residuals.
+
 ## 1.4.2 - 2026-12-17
 
 ### Fixed
