@@ -1,0 +1,559 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Agent\\AgentException\:\:__construct\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentException.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Agent\\AgentManifest\:\:isBatchForbidden\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Agent\\AgentManifest\:\:isMutating\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Agent\\AgentManifest\:\:requiresConfirm\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Agent\\AgentManifest\:\:supportsDryRun\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: lib/Agent/AgentSettingsPayload.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Agent\\AgentToken\:\:getReadWindowStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Agent/AgentTokenService.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Container\\ContainerInterface\:\:query\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\AppInfo\\Application\:\:__construct\(\) has parameter \$urlParams with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Cannot access offset ''host'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Comparison operation "\>" between 16 and 5 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\BackgroundJob\\AgentWebhookDeliverJob\:\:deliver\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Call to method getTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to method hasTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Property OCA\\MaintenanceCheck\\ConfigTransfer\\TransferService\:\:\$schemaCache has unknown class Doctrine\\DBAL\\Schema\\Schema as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Parameter \#1 \$requested of static method OCA\\MaintenanceCheck\\Agent\\AgentScopeChecker\:\:validateGrantRequest\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentTokenController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of method OCA\\MaintenanceCheck\\Controller\\AgentWebhookController\:\:validateEvents\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^PHPDoc tag @return with type array\<string, mixed\> is incompatible with native type OCP\\AppFramework\\Http\\JSONResponse\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Controller\\PageController\:\:urls\(\) should return array\{pages\: array\<string, mixed\>, api\: array\<string, string\>\} but returns array\{pages\: array\{due\: string, customers\: string, equipment\: string, visits\: string, catalogs\: string, settings\: string, settingsSections\: array\<string, string\>, workOrders\: string, \.\.\.\}, api\: array\{customers\: string, equipment\: string, visits\: string, visitsDue\: string, equipmentClasses\: string, plans\: string\|null, equipTypes\: string, maintTypes\: string, \.\.\.\}\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: lib/Db/NotifLogMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:getAttempts\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setAttempts\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setLastError\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setPayloadJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setSrcApp\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setSrcRef\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Db/PushOutboxMapper.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: lib/Db/UserCapacityMapper.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Db\\WorkOrderMapper\:\:findOpenByVisitIds\(\) has parameter \$visitIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/WorkOrderMapper.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Mn2Codec.php
+
+		-
+			message: '#^Constant OCA\\MaintenanceCheck\\Middleware\\AgentAuthMiddleware\:\:AGENT_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Middleware\\AgentAuthMiddleware\:\:assertNoUnknownParams\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Middleware\\AgentAuthMiddleware\:\:writeAudit\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Access to static property \$server on an unknown class OC\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Public/CrmFieldCustomerFacade.php
+
+		-
+			message: '#^Class Doctrine\\DBAL\\Exception\\UniqueConstraintViolationException not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Public/CrmFieldCustomerFacade.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Repair\\EnsureAgentTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\MaintenanceCheck\\Migration\\AgentTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#3 \$value of method OCP\\IConfig\:\:setAppValue\(\) expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\CalendarService\:\:events\(\) has parameter \$query with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CalendarService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\CalendarService\:\:requiredDate\(\) has parameter \$query with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CalendarService.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array\<string, \?string\|list\<string\>\> \$query raw query params\)\: Unexpected token "\|", expected ''\>'' at offset 36 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: lib/Service/CalendarService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\CatalogService\:\:optionalSortOrder\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Access to static property \$server on an unknown class OC\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/DutyCheckOnDutyService.php
+
+		-
+			message: '#^Call to static method svg\(\) on an unknown class splitbrain\\phpQRCode\\QRCode\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/EquipmentService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\EquipmentService\:\:requireActiveEquipType\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/EquipmentService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\EquipmentService\:\:requireCustomer\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/EquipmentService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: lib/Service/FailureCodeService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:boolOrDefault\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:boundedOptionalString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:catalogCode\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:catalogName\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:contractNotes\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:coordinate\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:intOrThrow\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:optionalString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:requiredString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\InputValidator\:\:visitNotes\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/InputValidator.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$code\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Service/InventoryFlangeService.php
+
+		-
+			message: '#^Access to an undefined property object\:\:\$ok\.$#'
+			identifier: property.notFound
+			count: 1
+			path: lib/Service/InventoryFlangeService.php
+
+		-
+			message: '#^Instantiated class OCA\\InventoryCheck\\Public\\StockIssueRequest not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/InventoryFlangeService.php
+
+		-
+			message: '#^Offset ''inspectionCompliancePercent'' does not exist on array\{windowDays\: int, from\: string, to\: string, pmCompliancePercent\: float\|null, pmDoneOnTime\: int, pmDoneLate\: int, pmStillOverdueOpen\: int, overdueVisitCount\: int, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Service/KpiService.php
+
+		-
+			message: '#^Offset ''inspectionOverdueCount'' does not exist on array\{windowDays\: int, from\: string, to\: string, pmCompliancePercent\: float\|null, pmDoneOnTime\: int, pmDoneLate\: int, pmStillOverdueOpen\: int, overdueVisitCount\: int, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Service/KpiService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\PlanService\:\:requireActiveMaintType\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\PlanService\:\:validatedTriggerKind\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: lib/Service/ProcedureService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: lib/Service/SkillService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:getAttempts\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:getLastError\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:getPayloadJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:getSrcApp\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:getSrcRef\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MaintenanceCheck\\Db\\PushOutbox\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Instantiated class OCA\\InventoryCheck\\Public\\StockIssueRequest not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Parameter \#3 \$payloadJson of method OCA\\MaintenanceCheck\\Db\\PushOutboxMapper\:\:insertPending\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/StockPushOutboxService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Offset ''contractNotes'' on array\{unit\: string, count\: int, active\: bool, triggerKind\: string, meterCode\: string\|null, meterThreshold\: string\|null\}\|null on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/VisitService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\WorkOrderService\:\:assertTransitionPermission\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkOrderService.php
+
+		-
+			message: '#^Method OCA\\MaintenanceCheck\\Service\\WorkOrderService\:\:validatedHelperUids\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkOrderService.php
+
+		-
+			message: '#^Offset ''dueUntil'' does not exist on array\{title\: string\|null, description\: string\|null, dueOn\: string\|null, estimatedMinutes\: int\|null, priority\: string\|null, equipmentId\: int\|null, siteId\: int\|null\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Service/WorkOrderService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\MaintenanceCheck\\Db\\WorkOrder\:\:setHelperUids\(\) expects string\|null, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/WorkOrderService.php
