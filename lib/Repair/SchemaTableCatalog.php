@@ -21,6 +21,9 @@ final class SchemaTableCatalog
 {
 	/** @var list<string> */
 	public const EXPECTED_TABLES = [
+		'mn_agent_audit',
+		'mn_agent_tokens',
+		'mn_agent_webhooks',
 		'mn_customers',
 		'mn_day_tours',
 		'mn_equip_docs',
