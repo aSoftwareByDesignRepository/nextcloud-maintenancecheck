@@ -305,7 +305,7 @@ if (!is_string($i18nJson)) {
 	<?php endif; ?>
 
 	<?php if (!$hasLicense): ?>
-	<aside class="mn-license-callout mn-license-callout--info mn-license-no-key-callout" role="region" aria-labelledby="mn-license-no-key-title">
+	<aside class="mn-license-callout mn-license-callout--info mn-license-no-key-callout" role="status" aria-live="polite" aria-labelledby="mn-license-no-key-title">
 		<div class="mn-license-callout__body">
 			<h2 id="mn-license-no-key-title" class="mn-license-callout__title"><?php p($l->t('No license yet')); ?></h2>
 			<p class="mn-license-callout__text"><?php p($l->t('Paste your %1$s license key below to unlock %2$s. The web app stays free.', [$productCode, $companionText])); ?></p>
@@ -437,7 +437,7 @@ if (!is_string($i18nJson)) {
 				</div>
 			</dl>
 			<?php if ($expiresSoon && $isActive): ?>
-			<aside class="mn-license-callout mn-license-callout--warning mn-license-expiry-callout" role="note">
+			<aside class="mn-license-callout mn-license-callout--warning mn-license-expiry-callout" role="alert">
 				<div class="mn-license-callout__body">
 					<p class="mn-license-callout__title"><?php p($l->t('License expires soon')); ?></p>
 					<p class="mn-license-callout__text"><?php p($l->t('Your license expires within 30 days. Contact your vendor to renew.')); ?></p>
