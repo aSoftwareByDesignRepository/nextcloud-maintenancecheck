@@ -230,7 +230,7 @@ OC.L10N.register(
 	"Auto-open corrective" : "Düzelticiyi otomatik aç",
 	"Available after the work order is marked done." : "İş emri tamamlandı olarak işaretlendikten sonra kullanılabilir.",
 	"Back" : "Geri",
-	"Back to Nextcloud" : "Nextcloud'a dön",
+	"Back to %s" : "Nextcloud'a dön",
 	"Big button moves the job. Checklist when you start. More for kit and comments." : "Büyük düğme işi ilerletir. Başlarken kontrol listesi. Kit ve yorumlar Diğer altında.",
 	"Big buttons — tap one to move the job forward." : "Büyük düğmeler — işi ilerletmek için birine dokunun.",
 	"Block" : "Engelle",

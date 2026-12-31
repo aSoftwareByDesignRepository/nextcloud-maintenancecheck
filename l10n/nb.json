@@ -229,7 +229,7 @@
 		"Auto-open corrective": "Automatisk åpen retting",
 		"Available after the work order is marked done.": "Tilgjengelig etter at arbeidsordren er merket.",
 		"Back": "Tilbake",
-		"Back to Nextcloud": "Tilbake til Nextcloud",
+		"Back to %s": "Tilbake til Nextcloud",
 		"Big button moves the job. Checklist when you start. More for kit and comments.": "Stor knapp flytter oppdraget. Sjekkliste ved start. Mer for utstyr og kommentarer.",
 		"Big buttons — tap one to move the job forward.": "Store knapper - trykk på en for å flytte jobben framover.",
 		"Block": "Blokker",

@@ -295,7 +295,7 @@
 		"Auto-open corrective": "Corrección automática-abierto",
 		"Available after the work order is marked done.": "Disponible después de la orden de trabajo está marcada.",
 		"Back": "Atrás",
-		"Back to Nextcloud": "Volver a Nextcloud",
+		"Back to %s": "Volver a Nextcloud",
 		"Big button moves the job. Checklist when you start. More for kit and comments.": "El botón grande mueve el trabajo. Lista de verificación cuando empiece. Más para kit y comentarios.",
 		"Big buttons — tap one to move the job forward.": "Botones grandes — toque uno para mover el trabajo hacia adelante.",
 		"Block": "Bloque",
