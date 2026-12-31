@@ -230,7 +230,7 @@ OC.L10N.register(
 	"Auto-open corrective" : "Autoopen korrektion",
 	"Available after the work order is marked done." : "Tilgængelig efter at arbejdsordren er markeret.",
 	"Back" : "Tilbage",
-	"Back to %s" : "Tilbage til Nextcloud",
+	"Back to %s" : "Tilbage til %s",
 	"Big button moves the job. Checklist when you start. More for kit and comments." : "Stor knap flytter opgaven. Tjekliste ved start. Mere til udstyr og kommentarer.",
 	"Big buttons — tap one to move the job forward." : "Store knapper - tryk på en for at flytte jobbet fremad.",
 	"Block" : "Blok",
