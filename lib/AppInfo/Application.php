@@ -58,6 +58,7 @@ use OCA\MaintenanceCheck\Repair\BackfillFailedInventorySyncPushOutbox;
 use OCA\MaintenanceCheck\Repair\SeedBuiltinProcedurePacks;
 use OCA\MaintenanceCheck\Repair\UninstallDropTables;
 use OCA\MaintenanceCheck\Service\AccessControlService;
+use OCA\MaintenanceCheck\Service\InstanceBrandService;
 use OCA\MaintenanceCheck\Service\BuiltinProcedurePackSeeder;
 use OCA\MaintenanceCheck\Service\CapacityCalculator;
 use OCA\MaintenanceCheck\Service\CapacityService;
@@ -869,6 +870,9 @@ class Application extends App implements IBootstrap
 
 
 		// ── Middleware ──────────────────────────────────────────────────
+		$context->registerService(InstanceBrandService::class, static function ($c): InstanceBrandService {
+			return new InstanceBrandService($c->get(\OCP\IConfig::class));
+		});
 		$context->registerService(AppAccessMiddleware::class, static function ($c): AppAccessMiddleware {
 			return new AppAccessMiddleware(
 				$c->get(IUserSession::class),
@@ -877,6 +881,7 @@ class Application extends App implements IBootstrap
 				$c->get(IURLGenerator::class),
 				$c->get(IFactory::class),
 				$c->get(LoggerInterface::class),
+				$c->get(InstanceBrandService::class),
 			);
 		});
 		$context->registerMiddleware(AppAccessMiddleware::class);

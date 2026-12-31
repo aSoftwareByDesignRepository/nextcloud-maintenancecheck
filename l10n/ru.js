@@ -230,7 +230,7 @@ OC.L10N.register(
 	"Auto-open corrective" : "Автооткрытие корректирующего",
 	"Available after the work order is marked done." : "Доступно после того, как наряд отмечен выполненным.",
 	"Back" : "Назад",
-	"Back to Nextcloud" : "Назад в Nextcloud",
+	"Back to %s" : "Назад в Nextcloud",
 	"Big button moves the job. Checklist when you start. More for kit and comments." : "Большая кнопка двигает задачу. Чек-лист при старте. «Ещё» — для комплекта и комментариев.",
 	"Big buttons — tap one to move the job forward." : "Большие кнопки — нажмите одну, чтобы продвинуть задачу.",
 	"Block" : "Заблокировать",

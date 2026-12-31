@@ -23,7 +23,11 @@ use OCA\MaintenanceCheck\Support\IconCatalog;
 			<h1 id="mn-denied-title" class="mn-denied__title"><?php p($l->t('No access to MaintenanceCheck')); ?></h1>
 			<p class="mn-denied__message"><?php p((string)($_['message'] ?? '')); ?></p>
 			<p class="mn-denied__hint"><?php p((string)($_['hint'] ?? '')); ?></p>
-			<a class="mn-btn mn-btn--primary" href="<?php p((string)($_['homeUrl'] ?? '/')); ?>"><?php p($l->t('Back to Nextcloud')); ?></a>
+			<?php
+			$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+			$homeLabel = (string)($_['homeLabel'] ?? $l->t('Back to %s', [$instanceName]));
+			?>
+			<a class="mn-btn mn-btn--primary" href="<?php p((string)($_['homeUrl'] ?? '/')); ?>"><?php p($homeLabel); ?></a>
 		</div>
 	</main>
 </div>

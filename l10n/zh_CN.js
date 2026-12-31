@@ -230,7 +230,7 @@ OC.L10N.register(
 	"Auto-open corrective" : "自动创建维修单",
 	"Available after the work order is marked done." : "工单标记完成后可用。",
 	"Back" : "返回",
-	"Back to Nextcloud" : "返回 Nextcloud",
+	"Back to %s" : "返回 Nextcloud",
 	"Big button moves the job. Checklist when you start. More for kit and comments." : "大按钮推进工单。开始时是检查表。“更多”里是物料包和备注。",
 	"Big buttons — tap one to move the job forward." : "大按钮——点按一个推进工单。",
 	"Block" : "阻塞",

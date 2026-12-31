@@ -13,6 +13,7 @@ use OCA\MaintenanceCheck\Exception\NotFoundException;
 use OCA\MaintenanceCheck\Exception\PermissionDeniedException;
 use OCA\MaintenanceCheck\Exception\ValidationException;
 use OCA\MaintenanceCheck\Service\AccessControlService;
+use OCA\MaintenanceCheck\Service\InstanceBrandService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -44,7 +45,13 @@ class AppAccessMiddleware extends Middleware
 		private readonly IURLGenerator $urlGenerator,
 		private readonly IFactory $l10nFactory,
 		private readonly LoggerInterface $logger,
+		private readonly ?InstanceBrandService $instanceBrand = null,
 	) {
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	public function beforeController($controller, $methodName): void
@@ -182,6 +189,8 @@ class AppAccessMiddleware extends Middleware
 				'message' => $message,
 				'hint' => $hint,
 				'homeUrl' => $this->urlGenerator->linkToDefaultPageUrl(),
+				'homeLabel' => $this->l10nFactory->get('maintenancecheck')->t('Back to %s', [$this->brandName()]),
+				'instanceName' => $this->brandName(),
 			],
 		);
 		$response->setStatus(Http::STATUS_FORBIDDEN);
