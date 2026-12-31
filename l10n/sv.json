@@ -295,7 +295,7 @@
 		"Auto-open corrective": "Auto-öppen korrigering",
 		"Available after the work order is marked done.": "Tillgängligt efter att arbetsordern markerats klar.",
 		"Back": "Tillbaka",
-		"Back to %s": "Tillbaka till Nextcloud",
+		"Back to %s": "Tillbaka till %s",
 		"Big button moves the job. Checklist when you start. More for kit and comments.": "Stor knapp flyttar uppdraget. Checklista vid start. Mer för utrustning och kommentarer.",
 		"Big buttons — tap one to move the job forward.": "Stora knappar - tryck på en för att flytta jobbet framåt.",
 		"Block": "Blockera",

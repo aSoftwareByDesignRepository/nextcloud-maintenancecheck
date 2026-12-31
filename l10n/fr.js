@@ -230,7 +230,7 @@ OC.L10N.register(
 	"Auto-open corrective" : "Correction automatique",
 	"Available after the work order is marked done." : "Disponible une fois l'ordre de travail marqué comme terminé.",
 	"Back" : "Retour",
-	"Back to %s" : "Retour à Nextcloud",
+	"Back to %s" : "Retour à %s",
 	"Big button moves the job. Checklist when you start. More for kit and comments." : "Le gros bouton déplace le travail. Liste de contrôle quand vous commencez. Plus pour kit et commentaires.",
 	"Big buttons — tap one to move the job forward." : "Gros boutons — appuyez sur un pour faire avancer le travail.",
 	"Block" : "Bloc",
